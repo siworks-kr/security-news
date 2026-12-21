@@ -2,10 +2,11 @@
   "backfillDays": 7,
   "retentionDays": 30,
   "model": "sonnet",
+  "digest": true,
   "feeds": [
-    { "id": "kisa-notice", "name": "KISA 보안공지", "type": "kisa", "url": "https://www.boho.or.kr/kr/rss.do?bbsId=B0000133" },
-    { "id": "kisa-vuln", "name": "KISA 취약점", "type": "kisa", "url": "https://www.boho.or.kr/kr/rss.do?bbsId=B0000302" },
-    { "id": "cisa-kev", "name": "CISA KEV", "type": "kev", "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json" },
-    { "id": "cisa-adv", "name": "CISA 권고", "type": "cisa", "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml" }
+    { "id": "kisa-notice", "name": "KISA 보안공지", "enabled": true, "type": "kisa", "url": "https://www.boho.or.kr/kr/rss.do?bbsId=B0000133" },
+    { "id": "kisa-vuln", "name": "KISA 취약점", "enabled": true, "type": "kisa", "url": "https://www.boho.or.kr/kr/rss.do?bbsId=B0000302" },
+    { "id": "cisa-kev", "name": "CISA KEV", "enabled": true, "type": "kev", "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json" },
+    { "id": "cisa-adv", "name": "CISA 권고", "enabled": true, "type": "cisa", "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml" }
   ]
 }

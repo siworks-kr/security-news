@@ -3,7 +3,7 @@
 KISA·CISA의 공개 피드를 매일 모아 한국어로 요약하는 게시판입니다.
 
 - 주소: https://siworks-kr.github.io/security-news/
-- 갱신: 운영 PC의 작업 스케줄러가 매일 11:30에 실행합니다. PC가 꺼져 있었다면 켜진 뒤 바로 실행합니다.
+- 갱신: 운영 PC의 작업 스케줄러가 정한 시각(기본 매일 11:30)에 실행합니다. PC가 꺼져 있었다면 켜진 뒤 바로 실행합니다.
 
 ## 동작
 
@@ -22,24 +22,39 @@ KISA·CISA의 공개 피드를 매일 모아 한국어로 요약하는 게시판
 | CISA KEV | https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json |
 | CISA 권고 | https://www.cisa.gov/cybersecurity-advisories/all.xml |
 
-피드를 바꾸려면 `feeds.json`을 고칩니다. `type`은 `kisa`, `cisa`, `kev`, `news` 중 하나이며, 새 형식의 피드는 `run.ps1`에 처리 코드를 더해야 합니다.
+피드는 관리 프로그램의 "3. 수집 항목"에서 바꿉니다(`feeds.json`에 저장됨). `type`은 `kisa`, `cisa`, `kev`, `news` 중 하나이며, 새 형식의 피드는 `run.ps1`에 처리 코드를 더해야 합니다.
 
 ## 파일
 
 | 파일 | 내용 |
 |---|---|
 | `run.ps1` | 수집, 요약, 저장, 푸시. `-NoPush`로 올리지 않고 시험 |
-| `feeds.json` | 피드 목록, 새 글 수집 기간(7일), 보관 기간(30일), 요약 모델 |
+| `feeds.json` | 피드 목록과 사용 여부, 새 글 수집 기간(7일), 보관 기간(30일), 요약 모델, 금일 보안 동향 사용 여부 |
 | `summarize-prompt.txt`, `digest-prompt.txt` | 글 요약 규칙, 동향 종합 규칙 |
 | `index.html`, `og.png` | 게시판 화면, 공유용 대표 이미지 |
 | `data/news.js` | 게시판 데이터 |
-| `setup-task.ps1` | 작업 스케줄러 등록 |
-| `logs/`, `state/` | 실행 기록, 요약 대기 목록 (저장소에 올리지 않음) |
+| `manager.ps1`, `관리프로그램.bat` | 관리 프로그램과 실행 파일 |
+| `setup-task.ps1`, `run-hidden.vbs` | 작업 스케줄러 등록(`-At 09:00 -Days Monday,Friday` 등), 창 없이 실행 |
+| `logs/`, `state/`, `backup/` | 실행 기록, 요약 대기 목록·마지막 실행 결과, 설정 백업 (저장소에 올리지 않음) |
+
+## 관리 프로그램
+
+`관리프로그램.bat`을 더블클릭하면 관리 창이 열립니다. "5. 기타" 탭의 **바탕화면 바로가기**로 바탕화면에서 열 수도 있습니다.
+
+| 탭 | 하는 일 |
+|---|---|
+| 1. 자동 실행 | 반복(매일 / 평일만 / 요일 선택)과 시각을 정해 작업 스케줄러에 등록, 끄기·켜기·삭제, 다음 실행과 마지막 실행 결과 확인 |
+| 2. 수동 실행 | **지금 수집하고 게시**. 진행 로그가 창에 실시간으로 표시됨 |
+| 3. 수집 항목 | 피드 사용 여부, 추가(주소 확인 포함)·삭제, "금일 보안 동향" 켜기·끄기, 수집 기간, 보관 기간, 요약 모델 |
+| 4. GitHub 게시 | 저장소·사이트 주소, 마지막 게시 시각, 연결 확인, 올리지 않은 커밋 게시 |
+| 5. 기타 | 날짜별 실행 기록(실패 줄은 빨간색), 이 PC에서 미리보기, 설정 백업·복원(`backup/`), 바탕화면 바로가기 |
+
+자동 실행과 수동 실행이 겹치면 뒤에 시작한 쪽은 로그를 남기고 건너뜁니다(`state/run.lock`).
 
 ## 운영
 
-- 지금 실행: 작업 스케줄러에서 "Daily Security Issue"를 오른쪽 클릭하고 **실행**을 누릅니다.
-- 시각 변경: `setup-task.ps1 -At 09:00`
+- 관리 프로그램 없이 할 때: 작업 스케줄러에서 "Daily Security Issue"를 오른쪽 클릭하고 **실행**을 누릅니다.
+- 시각·요일 변경: `setup-task.ps1 -At 09:00 -Days Monday,Tuesday,Wednesday,Thursday,Friday`
 - 잠시 중지: `Disable-ScheduledTask -TaskName 'Daily Security Issue'`, 다시 켜기는 `Enable-ScheduledTask`
 - 삭제: `Unregister-ScheduledTask -TaskName 'Daily Security Issue'`
 

@@ -49,6 +49,15 @@ function New-Item2($feed, $title, $link, $date, $desc) {
                        date = $date; tag = ''; points = @(); implication = ''; summary = ''; status = 'new'; due = ''; ransomware = $false; desc = $desc }
 }
 
+# 동시 실행 방지: 잠금 파일을 독점으로 연다. 프로세스가 끝나면 Windows가 잠금을 풀어 준다.
+$lockPath = Join-Path $Root 'state\run.lock'
+try { $lock = [IO.File]::Open($lockPath, 'OpenOrCreate', 'ReadWrite', 'None') }
+catch { Write-Log '다른 실행이 진행 중이라 이번 실행은 건너뜀'; exit 0 }
+$lastRunPath = Join-Path $Root 'state\last-run.json'
+$run = [ordered]@{ start = $Now.ToString('yyyy-MM-dd HH:mm:ss'); end = ''; result = 'running'; newItems = 0; failedFeeds = @(); publish = ''; message = '' }
+Save-Text $lastRunPath ($run | ConvertTo-Json)
+
+try {
 Write-Log "시작"
 $config = Read-Json (Join-Path $Root 'feeds.json') $null
 $newsPath = Join-Path $Root 'data\news.js'
@@ -75,6 +84,7 @@ $candidates = New-Object Collections.ArrayList   # 보안뉴스 후보
 $failedFeeds = @()
 
 foreach ($feed in $config.feeds) {
+    if ($feed.PSObject.Properties['enabled'] -and -not $feed.enabled) { Write-Log ("{0}: 사용 안 함 (건너뜀)" -f $feed.name); continue }
     try {
         $found = 0
         switch ($feed.type) {
@@ -123,6 +133,7 @@ foreach ($feed in $config.feeds) {
             }
         }
         Write-Log ("{0}: 새 항목 {1}건" -f $feed.name, $found)
+        $run.newItems += $found
     } catch {
         $failedFeeds += $feed.name
         Write-Log ("{0}: 실패 - {1}" -f $feed.name, $_.Exception.Message)
@@ -224,7 +235,9 @@ foreach ($c in ($candidates | Sort-Object date)) {
 $digests = [ordered]@{}
 if ($data -and $data.digests) { foreach ($pr in $data.digests.PSObject.Properties) { if ($pr.Name -ge $cutoffKeep) { $digests[$pr.Name] = $pr.Value } } }
 $digestPending = @()
-foreach ($d in ($changedDates | Where-Object { $_ -ge $cutoffNew } | Sort-Object)) {
+$digestOn = -not ($config.PSObject.Properties['digest'] -and -not $config.digest)
+if (-not $digestOn) { Write-Log '금일 보안 동향: 사용 안 함 (건너뜀)' }
+foreach ($d in ($changedDates | Where-Object { $digestOn -and $_ -ge $cutoffNew } | Sort-Object)) {
     $dayItems = @($items | Where-Object { $_.date -eq $d -and $_.status -eq 'ok' } | ForEach-Object {
         [ordered]@{ source = $_.srcName; tag = $_.tag; title = $_.title; points = @($_.points); implication = $_.implication } })
     if (-not $dayItems.Count) { continue }
@@ -253,8 +266,20 @@ if (-not $NoPush) {
             git commit -q -m ("데이터 갱신 {0}" -f $Now.ToString('yyyy-MM-dd HH:mm')) 2>&1 | ForEach-Object { Write-Log $_ }
             git push -q origin main 2>&1 | ForEach-Object { Write-Log $_ }
             if ($LASTEXITCODE -ne 0) { throw "git push 실패 (코드 $LASTEXITCODE)" }
-            Write-Log '푸시 완료'
-        } else { Write-Log '바뀐 내용 없음' }
+            Write-Log '푸시 완료'; $run.publish = '게시 완료'
+        } else { Write-Log '바뀐 내용 없음'; $run.publish = '바뀐 내용 없음' }
     } finally { Pop-Location }
-}
+} else { $run.publish = '게시 안 함 (시험 실행)' }
+$run.failedFeeds = @($failedFeeds)
+$run.result = $(if ($failedFeeds.Count -or -not $summaryOk -or $digestPending.Count) { 'partial' } else { 'ok' })
 Write-Log '끝'
+} catch {
+    $run.result = 'fail'; $run.message = $_.Exception.Message
+    Write-Log ("실패 - {0}" -f $_.Exception.Message)
+    $exitCode = 1
+} finally {
+    $run.end = [TimeZoneInfo]::ConvertTime([DateTimeOffset]::UtcNow, $Kst).ToString('yyyy-MM-dd HH:mm:ss')
+    Save-Text $lastRunPath ($run | ConvertTo-Json)
+    $lock.Close()
+}
+if ($exitCode) { exit $exitCode }
