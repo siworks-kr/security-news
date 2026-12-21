@@ -43,12 +43,10 @@
   .points .imp { color: var(--ink); }
   .points .imp b { color: #8a5300; }
   .points .url a { color: var(--main); font-size: .85rem; word-break: break-all; }
-  .digest { padding: 18px 20px; background: #f7f9fc; border-bottom: 1px solid var(--line); border-left: 4px solid var(--navy); }
-  .digest h3 { margin: 0 0 10px; font-size: 1rem; color: var(--navy); }
-  .digest h4 { margin: 12px 0 4px; font-size: .95rem; }
-  .digest ul { margin: 0; padding-left: 20px; }
-  .digest li { margin: 3px 0; font-size: .95rem; }
-  .digest .isms { margin: 12px 0 0; font-size: .95rem; }
+  .trend { background: #e8e4fb; color: #4a36a8; }
+  .digest .sub { margin: 8px 0 0; font-weight: 700; font-size: .95rem; color: var(--ink); }
+  .digest .points { margin-top: 2px; }
+  .digest .isms { margin: 8px 0 0; font-size: .95rem; color: #8a5300; }
   .tags { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px; font-size: .8rem; }
   .tag { padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
   .tag.warn { border-color: #f2b8b5; color: #b3261e; background: #fff5f4; }
@@ -104,14 +102,21 @@ document.getElementById('meta').textContent =
   `마지막 갱신 ${data.updated || '-'} · ${data.items.length}건` + (data.failedFeeds.length ? ` · 수집 실패: ${data.failedFeeds.join(', ')}` : '');
 
 function digestBox(g) {
-  const box = el('section', 'digest');
-  box.append(el('h3', '', '□ 금일 보안 동향 종합'));
-  const tr = el('ul'); (g.trends || []).forEach(t => tr.append(el('li', '', t)));
-  box.append(el('h4', '', '○ 주요 흐름'), tr);
-  const ck = el('ul'); (g.checks || []).forEach(t => ck.append(el('li', '', t)));
-  box.append(el('h4', '', '○ 기업의 경우 다음 항목에 대한 자체 점검이 필요함.'), ck);
-  if (g.isms && g.isms.length) box.append(el('p', 'isms', `※ ISMS 관점에서는 특히 ${g.isms.map(x => `'${x}'`).join(', ')}와 연계하여 점검할 필요가 있음.`));
-  return box;
+  const row = el('article', 'row digest');
+  row.append(el('span', 'src trend', '금일 보안 동향'));
+  const body = el('div');
+  body.append(el('div', 'title', '□ 금일 보안 동향'));
+  body.append(el('div', 'orig', `이날 공지 ${g.count || 0}건을 바탕으로 정리`));
+  const sec = (label, arr) => {
+    if (!arr || !arr.length) return;
+    body.append(el('div', 'sub', label));
+    const ul = el('ul', 'points'); arr.forEach(t => ul.append(el('li', '', t))); body.append(ul);
+  };
+  sec('○ 주요 흐름', g.trends);
+  sec('○ 기업의 경우 다음 항목에 대한 자체 점검이 필요함.', g.checks);
+  if (g.isms && g.isms.length) body.append(el('p', 'isms', `※ ISMS 관점에서는 특히 ${g.isms.map(x => `'${x}'`).join(', ')}와 연계하여 점검할 필요가 있음.`));
+  row.append(body);
+  return row;
 }
 
 function render() {
@@ -125,6 +130,8 @@ function render() {
   for (const d of shown) {
     const group = list.filter(i => i.date === d);
     board.append(el('div', 'day', `${d} (${weekday(d)}) · ${group.length}건`));
+    const g = (data.digests || {})[d];
+    if (g && !word) board.append(digestBox(g));
     group.forEach((i, n) => {
       const row = el('article', 'row');
       row.append(el('span', 'src ' + i.src, i.srcName));
@@ -153,8 +160,6 @@ function render() {
       row.append(body);
       board.append(row);
     });
-    const g = (data.digests || {})[d];
-    if (g && !word) board.append(digestBox(g));
   }
   more.hidden = word || shown.length >= dates.length;
 }
