@@ -193,12 +193,11 @@ $btnRefSch.Add_Click({ Update-AutoTab })
 New-Ctl 'Label' '지금 바로 피드를 모아 요약하고 사이트에 게시합니다. 보통 1~3분 걸립니다.' 20 16 820 24 $tManual | Out-Null
 $btnRun = New-Btn '▶ 지금 수집하고 게시' 20 48 240 $tManual $null
 $btnRun.Height = 44; $btnRun.Font = $Bold; $btnRun.BackColor = [Drawing.Color]::FromArgb(23, 92, 211); $btnRun.ForeColor = 'White'; $btnRun.FlatStyle = 'Flat'
-$btnSite2 = New-Btn '사이트 열기' 274 54 130 $tManual { Open-Url $SiteUrl }
+New-Btn '사이트 열기' 274 54 130 $tManual { Open-Url $SiteUrl } | Out-Null
 $lblRun = New-Ctl 'Label' '대기 중' 20 104 820 44 $tManual
 $lblRun.Font = $Bold
 $txtLog = New-Ctl 'TextBox' '' 20 152 820 330 $tManual
 $txtLog.Multiline = $true; $txtLog.ReadOnly = $true; $txtLog.ScrollBars = 'Vertical'; $txtLog.BackColor = [Drawing.Color]::FromArgb(246, 248, 251)
-$txtLog.Anchor = 'Top, Left, Right, Bottom'
 
 $script:runProc = $null; $script:runLog = ''; $script:runPos = 0
 $runTimer = New-Object Windows.Forms.Timer; $runTimer.Interval = 500
@@ -421,9 +420,9 @@ $btnPush.Add_Click({
 # ======================================================================
 # 5. 기타
 # ======================================================================
-New-Ctl 'Label' '실행 기록' 20 14 100 24 $tEtc | Out-Null
-$cmbLog = New-Ctl 'ComboBox' $null 110 11 170 26 $tEtc; $cmbLog.DropDownStyle = 'DropDownList'
-New-Ctl 'Label' '빨간 줄은 실패한 단계입니다.' 296 14 300 24 $tEtc | Out-Null
+New-Ctl 'Label' '실행 기록' 20 14 84 24 $tEtc | Out-Null
+$cmbLog = New-Ctl 'ComboBox' $null 110 11 190 26 $tEtc; $cmbLog.DropDownStyle = 'DropDownList'
+New-Ctl 'Label' '빨간 줄은 실패한 단계입니다.' 316 14 300 24 $tEtc | Out-Null
 $rtLog = New-Object Windows.Forms.RichTextBox
 $rtLog.Location = New-Object Drawing.Point(20, 44); $rtLog.Size = New-Object Drawing.Size(820, 300)
 $rtLog.Font = $Font; $rtLog.ReadOnly = $true; $rtLog.BackColor = [Drawing.Color]::FromArgb(246, 248, 251)
@@ -495,11 +494,13 @@ Update-AutoTab; Update-FeedsTab; Update-GitTab; Update-LogList
 
 if ($Shot) {
     New-Item -ItemType Directory -Force $Shot | Out-Null
-    $form.Show()
+    $form.TopMost = $true; $form.Show()
     for ($i = 0; $i -lt $tabs.TabPages.Count; $i++) {
-        $tabs.SelectedIndex = $i; [Windows.Forms.Application]::DoEvents(); $form.Refresh()
-        $bmp = New-Object Drawing.Bitmap($form.Width, $form.Height)
-        $form.DrawToBitmap($bmp, (New-Object Drawing.Rectangle(0, 0, $form.Width, $form.Height)))
+        $tabs.SelectedIndex = $i; [Windows.Forms.Application]::DoEvents(); $form.Refresh(); Start-Sleep -Milliseconds 400; [Windows.Forms.Application]::DoEvents()
+        # 화면에 그려진 그대로 캡처한다(RichTextBox는 DrawToBitmap으로 그려지지 않음).
+        # 창 바깥 그림자 여백(좌우·아래 약 7px)은 잘라낸다.
+        $bmp = New-Object Drawing.Bitmap(($form.Width - 16), ($form.Height - 8))
+        $g = [Drawing.Graphics]::FromImage($bmp); $g.CopyFromScreen($form.Left + 8, $form.Top, 0, 0, $bmp.Size); $g.Dispose()
         $bmp.Save((Join-Path $Shot ("tab{0}.png" -f ($i + 1))), [Drawing.Imaging.ImageFormat]::Png); $bmp.Dispose()
     }
     $form.Close(); return
