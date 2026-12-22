@@ -86,8 +86,8 @@
     운영: <a href="https://siworks.kr" target="_blank" rel="noopener">시웍스</a>
   </footer>
 </main>
-<script src="data/news.js"></script>
-<script>
+<!-- 브라우저가 예전 데이터를 캐시해 두지 않도록 열 때마다 새 주소로 불러온다. -->
+<script>document.write('<script src="data/news.js?v=' + Date.now() + '"><\/script>');</script><script>
 const data = window.NEWS || { updated: '', items: [], failedFeeds: [] };
 const board = document.getElementById('board');
 const more = document.getElementById('more');
