@@ -1,6 +1,6 @@
 # Daily Security Issue
 
-KISA·CISA의 공개 피드를 매일 모아 한국어로 요약하는 게시판입니다.
+KISA·CISA의 보안 공지를 매일 모아 요약하는 보안 소식 게시판입니다.
 
 - 주소: https://siworks-kr.github.io/security-news/
 - 갱신: 운영 PC의 작업 스케줄러가 정한 시각(기본 매일 11:30)에 실행합니다. PC가 꺼져 있었다면 켜진 뒤 바로 실행합니다.
