@@ -1,5 +1,5 @@
 window.NEWS = {
-    "updated":  "2026-12-23 21:19",
+    "updated":  "2026-12-26 16:46",
     "failedFeeds":  [
 
                     ],
@@ -127,9 +127,163 @@ window.NEWS = {
                                                     "패치관리"
                                                 ],
                                        "count":  4
+                                   },
+                    "2026-12-23":  {
+                                       "trends":  [
+                                                      "CISA KEV 등재 취약점 4건이 모두 Quantum CatDV Server와 Movable Type 두 제품에 집중됐다. 두 제품을 운영하는 조직은 패치 적용과 함께 관련 취약점을 묶어 점검할 필요가 있다.",
+                                                      "인증 없이 원격에서 악용할 수 있는 취약점이 두드러진다. CatDV Server의 계정 생성(CVE-2026-156441), Movable Type의 OS 명령 실행(CVE-2026-125615)과 정보 노출(CVE-2026-144980)이 해당하므로 외부 노출 차단이 중요하다.",
+                                                      "패치에 더해 침해 여부 확인도 요구된다. CatDV Server의 미인가 계정과 고권한 계정 사용 이력, Movable Type의 침해 흔적과 Data API 요청 로그를 살펴봐야 한다."
+                                                  ],
+                                       "checks":  [
+                                                      "Quantum CatDV Server와 Movable Type의 사용 여부, 버전, 패치 적용 상태",
+                                                      "Quantum CatDV Server의 외부 네트워크 노출 여부와 접근 제한 설정",
+                                                      "CatDV Server에 미인가로 생성된 관리자 계정이나 일반 계정이 있는지 여부",
+                                                      "CatDV Server의 고권한 계정 목록과 사용 이력의 이상 여부",
+                                                      "Movable Type의 mt-wizard.cgi 외부 접근 차단 여부",
+                                                      "Movable Type 서버의 임의 OS 명령 실행 등 침해 흔적 유무",
+                                                      "Movable Type Data API의 외부 접근 범위와 목록 엔드포인트 요청 로그의 이상 여부"
+                                                  ],
+                                       "isms":  [
+                                                    "패치관리",
+                                                    "사용자 계정 관리"
+                                                ],
+                                       "count":  4
+                                   },
+                    "2026-12-24":  {
+                                       "trends":  [
+                                                      "KISA의 연말연시·설 연휴 대비 당부에 따르면, 연휴 기간에는 계정·인증키 탈취와 랜섬웨어 증가가 우려되어 사전 점검이 필요하다.",
+                                                      "ServiceNow AI Platform의 XSS 취약점 CVE-2026-129922와 Unsafe Reflection 취약점 CVE-2026-138442를 해결한 업데이트가 나와, 사용 기업은 버전과 패치 수준을 확인해야 한다."
+                                                  ],
+                                       "checks":  [
+                                                      "외부 노출 시스템 현황과 불필요하게 열린 접속 경로 여부",
+                                                      "원격접속 계정의 MFA 적용 여부와 미사용 계정 정리 상태",
+                                                      "인증키의 보관 위치, 접근 권한, 노출 여부 및 폐기·교체 관리 상태",
+                                                      "협력사 접속 권한이 업무에 필요한 최소 범위로 제한되어 있는지 여부",
+                                                      "백업이 운영망과 분리되어 있는지와 실제 복구 가능 여부",
+                                                      "ServiceNow AI Platform의 사용 버전 확인 및 CVE-2026-129922, CVE-2026-138442 해결 업데이트 적용 여부"
+                                                  ],
+                                       "isms":  [
+                                                    "사용자 인증",
+                                                    "백업 및 복구관리"
+                                                ],
+                                       "count":  2
                                    }
                 },
     "items":  [
+                  {
+                      "id":  "https://www.boho.or.kr/kr/bbs/view.do?searchCnd=\u0026bbsId=B0000133\u0026searchWrd=\u0026menuNo=205020\u0026pageIndex=1\u0026categoryCode=\u0026nttId=73344",
+                      "src":  "kisa-notice",
+                      "srcName":  "KISA 보안공지",
+                      "tag":  "취약점",
+                      "title":  "ServiceNow AI Platform 취약점 2건 보안 업데이트",
+                      "titleOrig":  "ServiceNow 제품 보안 업데이트 권고",
+                      "link":  "https://www.boho.or.kr/kr/bbs/view.do?searchCnd=\u0026bbsId=B0000133\u0026searchWrd=\u0026menuNo=205020\u0026pageIndex=1\u0026categoryCode=\u0026nttId=73344",
+                      "date":  "2026-12-24",
+                      "points":  [
+                                     "XSS 취약점 CVE-2026-129922를 해결한 업데이트가 나왔다.",
+                                     "Unsafe Reflection 취약점 CVE-2026-138442도 함께 해결됐다."
+                                 ],
+                      "implication":  "사용 중인 ServiceNow AI Platform의 버전과 패치 수준을 확인해 업데이트해야 한다.",
+                      "summary":  "XSS 취약점 CVE-2026-129922를 해결한 업데이트가 나왔다. Unsafe Reflection 취약점 CVE-2026-138442도 함께 해결됐다.",
+                      "status":  "ok",
+                      "due":  "",
+                      "ransomware":  false
+                  },
+                  {
+                      "id":  "https://www.boho.or.kr/kr/bbs/view.do?searchCnd=\u0026bbsId=B0000133\u0026searchWrd=\u0026menuNo=205020\u0026pageIndex=1\u0026categoryCode=\u0026nttId=73345",
+                      "src":  "kisa-notice",
+                      "srcName":  "KISA 보안공지",
+                      "tag":  "보안 운영",
+                      "title":  "연말연시·설 연휴 노린 계정 탈취·랜섬웨어 대비 당부",
+                      "titleOrig":  "연말연시·설 연휴 기간 사이버공격 대비 주의사항",
+                      "link":  "https://www.boho.or.kr/kr/bbs/view.do?searchCnd=\u0026bbsId=B0000133\u0026searchWrd=\u0026menuNo=205020\u0026pageIndex=1\u0026categoryCode=\u0026nttId=73345",
+                      "date":  "2026-12-24",
+                      "points":  [
+                                     "KISA가 연휴 기간 계정·인증키 탈취와 랜섬웨어 증가를 우려해 대비를 요청했다.",
+                                     "MFA 적용, 인증키 관리, 백업 분리, 협력사 접속 권한 최소화를 권고했다."
+                                 ],
+                      "implication":  "연휴 전에 외부 노출 시스템, 원격접속 계정, 인증키, 백업 복구 가능 여부를 점검해야 한다.",
+                      "summary":  "KISA가 연휴 기간 계정·인증키 탈취와 랜섬웨어 증가를 우려해 대비를 요청했다. MFA 적용, 인증키 관리, 백업 분리, 협력사 접속 권한 최소화를 권고했다.",
+                      "status":  "ok",
+                      "due":  "",
+                      "ransomware":  false
+                  },
+                  {
+                      "id":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-156442",
+                      "src":  "cisa-kev",
+                      "srcName":  "CISA KEV",
+                      "tag":  "취약점",
+                      "title":  "Quantum CatDV Server SQL 삽입 취약점, KEV 등재",
+                      "titleOrig":  "CVE-2026-156442: Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability",
+                      "link":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-156442",
+                      "date":  "2026-12-23",
+                      "points":  [
+                                     "CVE-2026-156442는 SQL 명령의 특수 요소를 제대로 처리하지 않아 발생한다.",
+                                     "높은 권한의 인증 사용자가 네트워크로 기밀성과 무결성에 영향을 줄 수 있다."
+                                 ],
+                      "implication":  "Quantum CatDV Server의 패치 적용 여부와 고권한 계정 사용 이력을 점검해야 한다.",
+                      "summary":  "CVE-2026-156442는 SQL 명령의 특수 요소를 제대로 처리하지 않아 발생한다. 높은 권한의 인증 사용자가 네트워크로 기밀성과 무결성에 영향을 줄 수 있다.",
+                      "status":  "ok",
+                      "due":  "2026-12-26",
+                      "ransomware":  false
+                  },
+                  {
+                      "id":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-144980",
+                      "src":  "cisa-kev",
+                      "srcName":  "CISA KEV",
+                      "tag":  "취약점",
+                      "title":  "Movable Type Data API 정보 노출 취약점, KEV 등재",
+                      "titleOrig":  "CVE-2026-144980: Six Apart Movable Type Observable Discrepancy Vulnerability",
+                      "link":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-144980",
+                      "date":  "2026-12-23",
+                      "points":  [
+                                     "CVE-2026-144980은 Data API의 응답 차이를 이용하는 취약점이다.",
+                                     "인증 없는 원격 공격자가 목록 엔드포인트로 민감 정보를 얻을 수 있다."
+                                 ],
+                      "implication":  "Movable Type Data API의 업데이트 적용 여부와 외부 접근 및 요청 로그를 점검해야 한다.",
+                      "summary":  "CVE-2026-144980은 Data API의 응답 차이를 이용하는 취약점이다. 인증 없는 원격 공격자가 목록 엔드포인트로 민감 정보를 얻을 수 있다.",
+                      "status":  "ok",
+                      "due":  "2026-12-26",
+                      "ransomware":  false
+                  },
+                  {
+                      "id":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-125615",
+                      "src":  "cisa-kev",
+                      "srcName":  "CISA KEV",
+                      "tag":  "취약점",
+                      "title":  "Movable Type 원격 OS 명령 실행 취약점, KEV 등재",
+                      "titleOrig":  "CVE-2026-125615: Six Apart Movable Type OS Command Injection Vulnerability",
+                      "link":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-125615",
+                      "date":  "2026-12-23",
+                      "points":  [
+                                     "CVE-2026-125615는 mt-wizard.cgi에서 발생하는 OS 명령 삽입 취약점이다.",
+                                     "인증 없는 원격 공격자가 조작한 요청으로 임의의 OS 명령을 실행할 수 있다."
+                                 ],
+                      "implication":  "Movable Type의 패치 적용, mt-wizard.cgi 외부 접근 차단, 침해 흔적을 점검해야 한다.",
+                      "summary":  "CVE-2026-125615는 mt-wizard.cgi에서 발생하는 OS 명령 삽입 취약점이다. 인증 없는 원격 공격자가 조작한 요청으로 임의의 OS 명령을 실행할 수 있다.",
+                      "status":  "ok",
+                      "due":  "2026-12-26",
+                      "ransomware":  false
+                  },
+                  {
+                      "id":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-156441",
+                      "src":  "cisa-kev",
+                      "srcName":  "CISA KEV",
+                      "tag":  "인증",
+                      "title":  "Quantum CatDV Server, 인증 없이 관리자 계정 생성 가능",
+                      "titleOrig":  "CVE-2026-156441: Quantum CatDV Server Missing Authentication for Critical Function Vulnerability",
+                      "link":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-156441",
+                      "date":  "2026-12-23",
+                      "points":  [
+                                     "CVE-2026-156441은 중요 기능에 인증이 빠져 있는 취약점으로 KEV에 올랐다.",
+                                     "원격 공격자가 관리자 계정을 포함한 계정을 만들어 접속할 수 있다."
+                                 ],
+                      "implication":  "CatDV Server의 외부 노출을 제한하고 미인가 계정 생성 여부를 점검해야 한다.",
+                      "summary":  "CVE-2026-156441은 중요 기능에 인증이 빠져 있는 취약점으로 KEV에 올랐다. 원격 공격자가 관리자 계정을 포함한 계정을 만들어 접속할 수 있다.",
+                      "status":  "ok",
+                      "due":  "2026-12-26",
+                      "ransomware":  false
+                  },
                   {
                       "id":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-138442",
                       "src":  "cisa-kev",
@@ -207,25 +361,6 @@ window.NEWS = {
                       "ransomware":  false
                   },
                   {
-                      "id":  "https://www.boho.or.kr/kr/bbs/view.do?searchCnd=\u0026bbsId=B0000133\u0026searchWrd=\u0026menuNo=205020\u0026pageIndex=1\u0026categoryCode=\u0026nttId=73339",
-                      "src":  "kisa-notice",
-                      "srcName":  "KISA 보안공지",
-                      "tag":  "취약점",
-                      "title":  "ONLYOFFICE Workspace 취약점 3건 패치",
-                      "titleOrig":  "Ascensio System 제품 보안 업데이트 권고",
-                      "link":  "https://www.boho.or.kr/kr/bbs/view.do?searchCnd=\u0026bbsId=B0000133\u0026searchWrd=\u0026menuNo=205020\u0026pageIndex=1\u0026categoryCode=\u0026nttId=73339",
-                      "date":  "2026-12-21",
-                      "points":  [
-                                     "하드코딩 암호키, 데이터 진위 검증 미흡, 불필요한 권한 실행 취약점이 확인됐다.",
-                                     "CVE-2026-142118·142119·142121은 12.9.0 이상에서 해결됐다."
-                                 ],
-                      "implication":  "ONLYOFFICE Workspace 사용 여부를 확인하고 12.9.0 이상으로 올렸는지 점검해야 한다.",
-                      "summary":  "하드코딩 암호키, 데이터 진위 검증 미흡, 불필요한 권한 실행 취약점이 확인됐다. CVE-2026-142118·142119·142121은 12.9.0 이상에서 해결됐다.",
-                      "status":  "ok",
-                      "due":  "",
-                      "ransomware":  false
-                  },
-                  {
                       "id":  "https://www.boho.or.kr/kr/bbs/view.do?searchCnd=\u0026bbsId=B0000133\u0026searchWrd=\u0026menuNo=205020\u0026pageIndex=1\u0026categoryCode=\u0026nttId=73340",
                       "src":  "kisa-notice",
                       "srcName":  "KISA 보안공지",
@@ -245,20 +380,39 @@ window.NEWS = {
                       "ransomware":  false
                   },
                   {
-                      "id":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-146879",
+                      "id":  "https://www.boho.or.kr/kr/bbs/view.do?searchCnd=\u0026bbsId=B0000133\u0026searchWrd=\u0026menuNo=205020\u0026pageIndex=1\u0026categoryCode=\u0026nttId=73339",
+                      "src":  "kisa-notice",
+                      "srcName":  "KISA 보안공지",
+                      "tag":  "취약점",
+                      "title":  "ONLYOFFICE Workspace 취약점 3건 패치",
+                      "titleOrig":  "Ascensio System 제품 보안 업데이트 권고",
+                      "link":  "https://www.boho.or.kr/kr/bbs/view.do?searchCnd=\u0026bbsId=B0000133\u0026searchWrd=\u0026menuNo=205020\u0026pageIndex=1\u0026categoryCode=\u0026nttId=73339",
+                      "date":  "2026-12-21",
+                      "points":  [
+                                     "하드코딩 암호키, 데이터 진위 검증 미흡, 불필요한 권한 실행 취약점이 확인됐다.",
+                                     "CVE-2026-142118·142119·142121은 12.9.0 이상에서 해결됐다."
+                                 ],
+                      "implication":  "ONLYOFFICE Workspace 사용 여부를 확인하고 12.9.0 이상으로 올렸는지 점검해야 한다.",
+                      "summary":  "하드코딩 암호키, 데이터 진위 검증 미흡, 불필요한 권한 실행 취약점이 확인됐다. CVE-2026-142118·142119·142121은 12.9.0 이상에서 해결됐다.",
+                      "status":  "ok",
+                      "due":  "",
+                      "ransomware":  false
+                  },
+                  {
+                      "id":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-155111",
                       "src":  "cisa-kev",
                       "srcName":  "CISA KEV",
-                      "tag":  "인증",
-                      "title":  "Mitel MiCollab 하드코딩 계정 정보 취약점",
-                      "titleOrig":  "CVE-2026-146879: Mitel MiCollab Use of Hard-coded Credentials Vulnerability",
-                      "link":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-146879",
+                      "tag":  "취약점",
+                      "title":  "Mitel MiCollab 안전하지 않은 기본 설정 취약점",
+                      "titleOrig":  "CVE-2026-155111: Mitel MiCollab Initialization of a Resource with an Insecure Default Vulnerability",
+                      "link":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-155111",
                       "date":  "2026-12-18",
                       "points":  [
-                                     "AWV 구성요소의 내장 계정으로 인증 없이 회의 기능에 접근할 수 있다.",
-                                     "CVE-2026-146879 악용 시 회의 생성과 메타데이터 열람이 가능하다."
+                                     "AWV의 웹서버 설정 문제로 미리 심어 둔 악성 콘텐츠를 무인증 실행할 수 있다.",
+                                     "CVE-2026-155111은 임의 코드 실행으로 이어질 수 있으며 CISA KEV에 등재됐다."
                                  ],
-                      "implication":  "MiCollab 패치를 적용하고 승인되지 않은 회의 생성 내역이 있는지 점검해야 한다.",
-                      "summary":  "AWV 구성요소의 내장 계정으로 인증 없이 회의 기능에 접근할 수 있다. CVE-2026-146879 악용 시 회의 생성과 메타데이터 열람이 가능하다.",
+                      "implication":  "패치를 적용하고 웹서버 설정과 비정상 파일 존재 여부를 점검해야 한다.",
+                      "summary":  "AWV의 웹서버 설정 문제로 미리 심어 둔 악성 콘텐츠를 무인증 실행할 수 있다. CVE-2026-155111은 임의 코드 실행으로 이어질 수 있으며 CISA KEV에 등재됐다.",
                       "status":  "ok",
                       "due":  "2026-12-21",
                       "ransomware":  false
@@ -283,41 +437,22 @@ window.NEWS = {
                       "ransomware":  false
                   },
                   {
-                      "id":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-155117",
+                      "id":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-146879",
                       "src":  "cisa-kev",
                       "srcName":  "CISA KEV",
-                      "tag":  "접근통제",
-                      "title":  "Mitel MiCollab 로컬 권한 상승 취약점",
-                      "titleOrig":  "CVE-2026-155117: Mitel MiCollab Untrusted Search Path Vulnerability",
-                      "link":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-155117",
+                      "tag":  "인증",
+                      "title":  "Mitel MiCollab 하드코딩 계정 정보 취약점",
+                      "titleOrig":  "CVE-2026-146879: Mitel MiCollab Use of Hard-coded Credentials Vulnerability",
+                      "link":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-146879",
                       "date":  "2026-12-18",
                       "points":  [
-                                     "NPM 구성요소가 외부에서 제공된 설정 파일을 제대로 검증하지 않는다.",
-                                     "CVE-2026-155117로 인증된 로컬 공격자가 높은 권한의 명령을 실행할 수 있다."
+                                     "AWV 구성요소의 내장 계정으로 인증 없이 회의 기능에 접근할 수 있다.",
+                                     "CVE-2026-146879 악용 시 회의 생성과 메타데이터 열람이 가능하다."
                                  ],
-                      "implication":  "패치를 적용하고 서버의 로컬 계정 권한과 설정 파일 변경 내역을 점검해야 한다.",
-                      "summary":  "NPM 구성요소가 외부에서 제공된 설정 파일을 제대로 검증하지 않는다. CVE-2026-155117로 인증된 로컬 공격자가 높은 권한의 명령을 실행할 수 있다.",
+                      "implication":  "MiCollab 패치를 적용하고 승인되지 않은 회의 생성 내역이 있는지 점검해야 한다.",
+                      "summary":  "AWV 구성요소의 내장 계정으로 인증 없이 회의 기능에 접근할 수 있다. CVE-2026-146879 악용 시 회의 생성과 메타데이터 열람이 가능하다.",
                       "status":  "ok",
                       "due":  "2026-12-21",
-                      "ransomware":  false
-                  },
-                  {
-                      "id":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-152079",
-                      "src":  "cisa-kev",
-                      "srcName":  "CISA KEV",
-                      "tag":  "취약점",
-                      "title":  "Acronis Backup 플러그인 명령어 삽입 취약점",
-                      "titleOrig":  "CVE-2026-152079: Acronis Backup OS Command Injection Vulnerability",
-                      "link":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-152079",
-                      "date":  "2026-12-18",
-                      "points":  [
-                                     "cPanel \u0026 WHM용 Acronis Backup 플러그인에 OS 명령어 삽입 취약점이 있다.",
-                                     "CVE-2026-152079는 로컬 권한 상승이 가능하며 CISA KEV에 등재됐다."
-                                 ],
-                      "implication":  "플러그인 패치 여부를 확인하고 호스팅 서버의 로컬 계정 활동을 점검해야 한다.",
-                      "summary":  "cPanel \u0026 WHM용 Acronis Backup 플러그인에 OS 명령어 삽입 취약점이 있다. CVE-2026-152079는 로컬 권한 상승이 가능하며 CISA KEV에 등재됐다.",
-                      "status":  "ok",
-                      "due":  "2027-01-01",
                       "ransomware":  false
                   },
                   {
@@ -340,6 +475,44 @@ window.NEWS = {
                       "ransomware":  false
                   },
                   {
+                      "id":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-152079",
+                      "src":  "cisa-kev",
+                      "srcName":  "CISA KEV",
+                      "tag":  "취약점",
+                      "title":  "Acronis Backup 플러그인 명령어 삽입 취약점",
+                      "titleOrig":  "CVE-2026-152079: Acronis Backup OS Command Injection Vulnerability",
+                      "link":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-152079",
+                      "date":  "2026-12-18",
+                      "points":  [
+                                     "cPanel \u0026 WHM용 Acronis Backup 플러그인에 OS 명령어 삽입 취약점이 있다.",
+                                     "CVE-2026-152079는 로컬 권한 상승이 가능하며 CISA KEV에 등재됐다."
+                                 ],
+                      "implication":  "플러그인 패치 여부를 확인하고 호스팅 서버의 로컬 계정 활동을 점검해야 한다.",
+                      "summary":  "cPanel \u0026 WHM용 Acronis Backup 플러그인에 OS 명령어 삽입 취약점이 있다. CVE-2026-152079는 로컬 권한 상승이 가능하며 CISA KEV에 등재됐다.",
+                      "status":  "ok",
+                      "due":  "2027-01-01",
+                      "ransomware":  false
+                  },
+                  {
+                      "id":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-155117",
+                      "src":  "cisa-kev",
+                      "srcName":  "CISA KEV",
+                      "tag":  "접근통제",
+                      "title":  "Mitel MiCollab 로컬 권한 상승 취약점",
+                      "titleOrig":  "CVE-2026-155117: Mitel MiCollab Untrusted Search Path Vulnerability",
+                      "link":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-155117",
+                      "date":  "2026-12-18",
+                      "points":  [
+                                     "NPM 구성요소가 외부에서 제공된 설정 파일을 제대로 검증하지 않는다.",
+                                     "CVE-2026-155117로 인증된 로컬 공격자가 높은 권한의 명령을 실행할 수 있다."
+                                 ],
+                      "implication":  "패치를 적용하고 서버의 로컬 계정 권한과 설정 파일 변경 내역을 점검해야 한다.",
+                      "summary":  "NPM 구성요소가 외부에서 제공된 설정 파일을 제대로 검증하지 않는다. CVE-2026-155117로 인증된 로컬 공격자가 높은 권한의 명령을 실행할 수 있다.",
+                      "status":  "ok",
+                      "due":  "2026-12-21",
+                      "ransomware":  false
+                  },
+                  {
                       "id":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-146868",
                       "src":  "cisa-kev",
                       "srcName":  "CISA KEV",
@@ -354,44 +527,6 @@ window.NEWS = {
                                  ],
                       "implication":  "패치를 적용하고 서버에 의심스러운 업로드 파일이 있는지 점검해야 한다.",
                       "summary":  "인증된 원격 공격자가 조작한 파일을 올려 임의 코드를 실행할 수 있다. CVE-2026-146868은 CISA KEV에 등재됐다.",
-                      "status":  "ok",
-                      "due":  "2026-12-21",
-                      "ransomware":  false
-                  },
-                  {
-                      "id":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-146859",
-                      "src":  "cisa-kev",
-                      "srcName":  "CISA KEV",
-                      "tag":  "취약점",
-                      "title":  "Mitel MiCollab 관리자 권한 명령 삽입 취약점",
-                      "titleOrig":  "CVE-2026-146859: Mitel MiCollab OS Command Injection Vulnerability",
-                      "link":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-146859",
-                      "date":  "2026-12-18",
-                      "points":  [
-                                     "관리자 권한의 인증된 공격자가 AWV를 통해 원격 명령을 실행할 수 있다.",
-                                     "CVE-2026-146859는 CISA KEV에 등재됐다."
-                                 ],
-                      "implication":  "패치를 적용하고 MiCollab 관리자 계정과 관리 화면 접근통제를 점검해야 한다.",
-                      "summary":  "관리자 권한의 인증된 공격자가 AWV를 통해 원격 명령을 실행할 수 있다. CVE-2026-146859는 CISA KEV에 등재됐다.",
-                      "status":  "ok",
-                      "due":  "2026-12-21",
-                      "ransomware":  false
-                  },
-                  {
-                      "id":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-155112",
-                      "src":  "cisa-kev",
-                      "srcName":  "CISA KEV",
-                      "tag":  "취약점",
-                      "title":  "Mitel MiCollab AWV 원격 코드 실행 취약점",
-                      "titleOrig":  "CVE-2026-155112: Mitel MiCollab OS Command Injection Vulnerability",
-                      "link":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-155112",
-                      "date":  "2026-12-18",
-                      "points":  [
-                                     "매개변수 정제 부족으로 인증된 공격자가 임의 명령을 실행할 수 있다.",
-                                     "CVE-2026-155112는 원격 코드 실행이 가능하며 CISA KEV에 등재됐다."
-                                 ],
-                      "implication":  "MiCollab 패치를 적용하고 계정 접근통제와 명령 실행 로그를 점검해야 한다.",
-                      "summary":  "매개변수 정제 부족으로 인증된 공격자가 임의 명령을 실행할 수 있다. CVE-2026-155112는 원격 코드 실행이 가능하며 CISA KEV에 등재됐다.",
                       "status":  "ok",
                       "due":  "2026-12-21",
                       "ransomware":  false
@@ -416,39 +551,58 @@ window.NEWS = {
                       "ransomware":  false
                   },
                   {
-                      "id":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-155111",
+                      "id":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-155112",
                       "src":  "cisa-kev",
                       "srcName":  "CISA KEV",
                       "tag":  "취약점",
-                      "title":  "Mitel MiCollab 안전하지 않은 기본 설정 취약점",
-                      "titleOrig":  "CVE-2026-155111: Mitel MiCollab Initialization of a Resource with an Insecure Default Vulnerability",
-                      "link":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-155111",
+                      "title":  "Mitel MiCollab AWV 원격 코드 실행 취약점",
+                      "titleOrig":  "CVE-2026-155112: Mitel MiCollab OS Command Injection Vulnerability",
+                      "link":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-155112",
                       "date":  "2026-12-18",
                       "points":  [
-                                     "AWV의 웹서버 설정 문제로 미리 심어 둔 악성 콘텐츠를 무인증 실행할 수 있다.",
-                                     "CVE-2026-155111은 임의 코드 실행으로 이어질 수 있으며 CISA KEV에 등재됐다."
+                                     "매개변수 정제 부족으로 인증된 공격자가 임의 명령을 실행할 수 있다.",
+                                     "CVE-2026-155112는 원격 코드 실행이 가능하며 CISA KEV에 등재됐다."
                                  ],
-                      "implication":  "패치를 적용하고 웹서버 설정과 비정상 파일 존재 여부를 점검해야 한다.",
-                      "summary":  "AWV의 웹서버 설정 문제로 미리 심어 둔 악성 콘텐츠를 무인증 실행할 수 있다. CVE-2026-155111은 임의 코드 실행으로 이어질 수 있으며 CISA KEV에 등재됐다.",
+                      "implication":  "MiCollab 패치를 적용하고 계정 접근통제와 명령 실행 로그를 점검해야 한다.",
+                      "summary":  "매개변수 정제 부족으로 인증된 공격자가 임의 명령을 실행할 수 있다. CVE-2026-155112는 원격 코드 실행이 가능하며 CISA KEV에 등재됐다.",
                       "status":  "ok",
                       "due":  "2026-12-21",
                       "ransomware":  false
                   },
                   {
-                      "id":  "https://www.boho.or.kr/kr/bbs/view.do?searchCnd=\u0026bbsId=B0000133\u0026searchWrd=\u0026menuNo=205020\u0026pageIndex=1\u0026categoryCode=\u0026nttId=73336",
-                      "src":  "kisa-notice",
-                      "srcName":  "KISA 보안공지",
-                      "tag":  "인증",
-                      "title":  "SonicWall SMA1000 인증 우회 취약점 패치",
-                      "titleOrig":  "SonicWall 제품 보안 업데이트 권고",
-                      "link":  "https://www.boho.or.kr/kr/bbs/view.do?searchCnd=\u0026bbsId=B0000133\u0026searchWrd=\u0026menuNo=205020\u0026pageIndex=1\u0026categoryCode=\u0026nttId=73336",
+                      "id":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-146859",
+                      "src":  "cisa-kev",
+                      "srcName":  "CISA KEV",
+                      "tag":  "취약점",
+                      "title":  "Mitel MiCollab 관리자 권한 명령 삽입 취약점",
+                      "titleOrig":  "CVE-2026-146859: Mitel MiCollab OS Command Injection Vulnerability",
+                      "link":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-146859",
                       "date":  "2026-12-18",
                       "points":  [
-                                     "대체 경로를 통해 인증을 우회할 수 있는 CVE-2026-152654가 확인됐다.",
-                                     "6210·7210·8200v는 12.4.3-04052 이상 핫픽스를 적용해야 한다."
+                                     "관리자 권한의 인증된 공격자가 AWV를 통해 원격 명령을 실행할 수 있다.",
+                                     "CVE-2026-146859는 CISA KEV에 등재됐다."
                                  ],
-                      "implication":  "SMA1000 장비의 핫픽스 버전을 확인하고 원격접속 로그의 이상 여부를 점검해야 한다.",
-                      "summary":  "대체 경로를 통해 인증을 우회할 수 있는 CVE-2026-152654가 확인됐다. 6210·7210·8200v는 12.4.3-04052 이상 핫픽스를 적용해야 한다.",
+                      "implication":  "패치를 적용하고 MiCollab 관리자 계정과 관리 화면 접근통제를 점검해야 한다.",
+                      "summary":  "관리자 권한의 인증된 공격자가 AWV를 통해 원격 명령을 실행할 수 있다. CVE-2026-146859는 CISA KEV에 등재됐다.",
+                      "status":  "ok",
+                      "due":  "2026-12-21",
+                      "ransomware":  false
+                  },
+                  {
+                      "id":  "https://www.boho.or.kr/kr/bbs/view.do?searchCnd=\u0026bbsId=B0000133\u0026searchWrd=\u0026menuNo=205020\u0026pageIndex=1\u0026categoryCode=\u0026nttId=73334",
+                      "src":  "kisa-notice",
+                      "srcName":  "KISA 보안공지",
+                      "tag":  "취약점",
+                      "title":  "PHP 취약점 6건 수정, SQL·명령어 삽입 포함",
+                      "titleOrig":  "PHP 제품 보안 업데이트 권고",
+                      "link":  "https://www.boho.or.kr/kr/bbs/view.do?searchCnd=\u0026bbsId=B0000133\u0026searchWrd=\u0026menuNo=205020\u0026pageIndex=1\u0026categoryCode=\u0026nttId=73334",
+                      "date":  "2026-12-18",
+                      "points":  [
+                                     "SQL 삽입, OS 명령어 삽입, Use After Free 등 취약점 6건이 확인됐다.",
+                                     "PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14, 8.6.1 이상으로 업데이트가 권고됐다."
+                                 ],
+                      "implication":  "웹서버의 PHP 버전을 전수 확인하고 계열별 해결 버전 적용 여부를 점검해야 한다.",
+                      "summary":  "SQL 삽입, OS 명령어 삽입, Use After Free 등 취약점 6건이 확인됐다. PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14, 8.6.1 이상으로 업데이트가 권고됐다.",
                       "status":  "ok",
                       "due":  "",
                       "ransomware":  false
@@ -473,58 +627,20 @@ window.NEWS = {
                       "ransomware":  false
                   },
                   {
-                      "id":  "https://www.boho.or.kr/kr/bbs/view.do?searchCnd=\u0026bbsId=B0000133\u0026searchWrd=\u0026menuNo=205020\u0026pageIndex=1\u0026categoryCode=\u0026nttId=73334",
-                      "src":  "kisa-notice",
-                      "srcName":  "KISA 보안공지",
-                      "tag":  "취약점",
-                      "title":  "PHP 취약점 6건 수정, SQL·명령어 삽입 포함",
-                      "titleOrig":  "PHP 제품 보안 업데이트 권고",
-                      "link":  "https://www.boho.or.kr/kr/bbs/view.do?searchCnd=\u0026bbsId=B0000133\u0026searchWrd=\u0026menuNo=205020\u0026pageIndex=1\u0026categoryCode=\u0026nttId=73334",
-                      "date":  "2026-12-18",
-                      "points":  [
-                                     "SQL 삽입, OS 명령어 삽입, Use After Free 등 취약점 6건이 확인됐다.",
-                                     "PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14, 8.6.1 이상으로 업데이트가 권고됐다."
-                                 ],
-                      "implication":  "웹서버의 PHP 버전을 전수 확인하고 계열별 해결 버전 적용 여부를 점검해야 한다.",
-                      "summary":  "SQL 삽입, OS 명령어 삽입, Use After Free 등 취약점 6건이 확인됐다. PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14, 8.6.1 이상으로 업데이트가 권고됐다.",
-                      "status":  "ok",
-                      "due":  "",
-                      "ransomware":  false
-                  },
-                  {
-                      "id":  "https://www.boho.or.kr/kr/bbs/view.do?searchCnd=\u0026bbsId=B0000133\u0026searchWrd=\u0026menuNo=205020\u0026pageIndex=1\u0026categoryCode=\u0026nttId=73335",
-                      "src":  "kisa-notice",
-                      "srcName":  "KISA 보안공지",
-                      "tag":  "취약점",
-                      "title":  "FortiWeb 경로 탐색 취약점 보안 업데이트",
-                      "titleOrig":  "Fortinet 제품 보안 업데이트 권고",
-                      "link":  "https://www.boho.or.kr/kr/bbs/view.do?searchCnd=\u0026bbsId=B0000133\u0026searchWrd=\u0026menuNo=205020\u0026pageIndex=1\u0026categoryCode=\u0026nttId=73335",
-                      "date":  "2026-12-18",
-                      "points":  [
-                                     "FortiWeb에서 경로 탐색 취약점 CVE-2026-142383이 확인됐다.",
-                                     "7.2.13, 7.4.14, 7.6.10, 8.0.6 이상에서 해결됐다."
-                                 ],
-                      "implication":  "FortiWeb 운영 버전이 영향 범위인지 확인하고 해결 버전 적용을 점검해야 한다.",
-                      "summary":  "FortiWeb에서 경로 탐색 취약점 CVE-2026-142383이 확인됐다. 7.2.13, 7.4.14, 7.6.10, 8.0.6 이상에서 해결됐다.",
-                      "status":  "ok",
-                      "due":  "",
-                      "ransomware":  false
-                  },
-                  {
-                      "id":  "https://www.boho.or.kr/kr/bbs/view.do?searchCnd=\u0026bbsId=B0000133\u0026searchWrd=\u0026menuNo=205020\u0026pageIndex=1\u0026categoryCode=\u0026nttId=73332",
+                      "id":  "https://www.boho.or.kr/kr/bbs/view.do?searchCnd=\u0026bbsId=B0000133\u0026searchWrd=\u0026menuNo=205020\u0026pageIndex=1\u0026categoryCode=\u0026nttId=73336",
                       "src":  "kisa-notice",
                       "srcName":  "KISA 보안공지",
                       "tag":  "인증",
-                      "title":  "Trellix HX Console 인증 우회·SSRF 취약점",
-                      "titleOrig":  "Trellix 제품 보안 업데이트 권고",
-                      "link":  "https://www.boho.or.kr/kr/bbs/view.do?searchCnd=\u0026bbsId=B0000133\u0026searchWrd=\u0026menuNo=205020\u0026pageIndex=1\u0026categoryCode=\u0026nttId=73332",
+                      "title":  "SonicWall SMA1000 인증 우회 취약점 패치",
+                      "titleOrig":  "SonicWall 제품 보안 업데이트 권고",
+                      "link":  "https://www.boho.or.kr/kr/bbs/view.do?searchCnd=\u0026bbsId=B0000133\u0026searchWrd=\u0026menuNo=205020\u0026pageIndex=1\u0026categoryCode=\u0026nttId=73336",
                       "date":  "2026-12-18",
                       "points":  [
-                                     "SSRF 1건(CVE-2026-13403)과 인증 우회 2건(CVE-2026-107101·107105)이 확인됐다.",
-                                     "HX 버전과 구성에 맞는 보안 콘텐츠 업데이트를 적용해야 한다."
+                                     "대체 경로를 통해 인증을 우회할 수 있는 CVE-2026-152654가 확인됐다.",
+                                     "6210·7210·8200v는 12.4.3-04052 이상 핫픽스를 적용해야 한다."
                                  ],
-                      "implication":  "HX Primary와 HX-DMZ의 보안 콘텐츠 버전이 해결 기준 이상인지 점검해야 한다.",
-                      "summary":  "SSRF 1건(CVE-2026-13403)과 인증 우회 2건(CVE-2026-107101·107105)이 확인됐다. HX 버전과 구성에 맞는 보안 콘텐츠 업데이트를 적용해야 한다.",
+                      "implication":  "SMA1000 장비의 핫픽스 버전을 확인하고 원격접속 로그의 이상 여부를 점검해야 한다.",
+                      "summary":  "대체 경로를 통해 인증을 우회할 수 있는 CVE-2026-152654가 확인됐다. 6210·7210·8200v는 12.4.3-04052 이상 핫픽스를 적용해야 한다.",
                       "status":  "ok",
                       "due":  "",
                       "ransomware":  false
@@ -549,58 +665,96 @@ window.NEWS = {
                       "ransomware":  false
                   },
                   {
-                      "id":  "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-351-01",
-                      "src":  "cisa-adv",
-                      "srcName":  "CISA 권고",
-                      "tag":  "취약점",
-                      "title":  "의료영상 도구 DCMTK의 서비스 거부 취약점",
-                      "titleOrig":  "OFFIS DCMTK",
-                      "link":  "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-351-01",
-                      "date":  "2026-12-17",
+                      "id":  "https://www.boho.or.kr/kr/bbs/view.do?searchCnd=\u0026bbsId=B0000133\u0026searchWrd=\u0026menuNo=205020\u0026pageIndex=1\u0026categoryCode=\u0026nttId=73332",
+                      "src":  "kisa-notice",
+                      "srcName":  "KISA 보안공지",
+                      "tag":  "인증",
+                      "title":  "Trellix HX Console 인증 우회·SSRF 취약점",
+                      "titleOrig":  "Trellix 제품 보안 업데이트 권고",
+                      "link":  "https://www.boho.or.kr/kr/bbs/view.do?searchCnd=\u0026bbsId=B0000133\u0026searchWrd=\u0026menuNo=205020\u0026pageIndex=1\u0026categoryCode=\u0026nttId=73332",
+                      "date":  "2026-12-18",
                       "points":  [
-                                     "DCMTK에 범위 밖 읽기와 자원 할당 제한 미비 취약점이 있다.",
-                                     "원격에서 메모리 누수나 서비스 거부를 유발할 수 있으며 최신 커밋에 수정됐다."
+                                     "SSRF 1건(CVE-2026-13403)과 인증 우회 2건(CVE-2026-107101·107105)이 확인됐다.",
+                                     "HX 버전과 구성에 맞는 보안 콘텐츠 업데이트를 적용해야 한다."
                                  ],
-                      "implication":  "의료영상 시스템의 DCMTK 사용 여부와 버전, 수정 코드 반영 여부를 점검해야 한다.",
-                      "summary":  "DCMTK에 범위 밖 읽기와 자원 할당 제한 미비 취약점이 있다. 원격에서 메모리 누수나 서비스 거부를 유발할 수 있으며 최신 커밋에 수정됐다.",
+                      "implication":  "HX Primary와 HX-DMZ의 보안 콘텐츠 버전이 해결 기준 이상인지 점검해야 한다.",
+                      "summary":  "SSRF 1건(CVE-2026-13403)과 인증 우회 2건(CVE-2026-107101·107105)이 확인됐다. HX 버전과 구성에 맞는 보안 콘텐츠 업데이트를 적용해야 한다.",
                       "status":  "ok",
                       "due":  "",
                       "ransomware":  false
                   },
                   {
-                      "id":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-07",
-                      "src":  "cisa-adv",
-                      "srcName":  "CISA 권고",
+                      "id":  "https://www.boho.or.kr/kr/bbs/view.do?searchCnd=\u0026bbsId=B0000133\u0026searchWrd=\u0026menuNo=205020\u0026pageIndex=1\u0026categoryCode=\u0026nttId=73335",
+                      "src":  "kisa-notice",
+                      "srcName":  "KISA 보안공지",
                       "tag":  "취약점",
-                      "title":  "Tenda HG15, 하드코딩 계정으로 관리자 권한 탈취",
-                      "titleOrig":  "Tenda Technology Co. HG15",
-                      "link":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-07",
-                      "date":  "2026-12-17",
+                      "title":  "FortiWeb 경로 탐색 취약점 보안 업데이트",
+                      "titleOrig":  "Fortinet 제품 보안 업데이트 권고",
+                      "link":  "https://www.boho.or.kr/kr/bbs/view.do?searchCnd=\u0026bbsId=B0000133\u0026searchWrd=\u0026menuNo=205020\u0026pageIndex=1\u0026categoryCode=\u0026nttId=73335",
+                      "date":  "2026-12-18",
                       "points":  [
-                                     "HG15 4.0.0-260302 이하에 하드코딩 계정과 숨겨진 기능 취약점이 있다.",
-                                     "관리자 권한 획득과 방화벽 규칙 변경이 가능하며 제공된 수정본은 없다."
+                                     "FortiWeb에서 경로 탐색 취약점 CVE-2026-142383이 확인됐다.",
+                                     "7.2.13, 7.4.14, 7.6.10, 8.0.6 이상에서 해결됐다."
                                  ],
-                      "implication":  "해당 장비의 사용 여부를 확인하고 Telnet·웹 관리 접근 차단이나 교체를 점검해야 한다.",
-                      "summary":  "HG15 4.0.0-260302 이하에 하드코딩 계정과 숨겨진 기능 취약점이 있다. 관리자 권한 획득과 방화벽 규칙 변경이 가능하며 제공된 수정본은 없다.",
+                      "implication":  "FortiWeb 운영 버전이 영향 범위인지 확인하고 해결 버전 적용을 점검해야 한다.",
+                      "summary":  "FortiWeb에서 경로 탐색 취약점 CVE-2026-142383이 확인됐다. 7.2.13, 7.4.14, 7.6.10, 8.0.6 이상에서 해결됐다.",
                       "status":  "ok",
                       "due":  "",
                       "ransomware":  false
                   },
                   {
-                      "id":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-05",
+                      "id":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-06",
+                      "src":  "cisa-adv",
+                      "srcName":  "CISA 권고",
+                      "tag":  "취약점",
+                      "title":  "Netis MW5360 라우터 숨겨진 기능으로 장악 가능",
+                      "titleOrig":  "Netis Systems MW5360",
+                      "link":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-06",
+                      "date":  "2026-12-17",
+                      "points":  [
+                                     "CVE-2026-144285는 웹 관리 화면의 문서화되지 않은 숨겨진 기능이다.",
+                                     "인증 없이 장비 장악과 명령 실행이 가능하며 제공된 수정본은 없다."
+                                 ],
+                      "implication":  "V1.0.1.7563 이하 장비를 식별해 외부 관리 접근 차단이나 교체를 점검해야 한다.",
+                      "summary":  "CVE-2026-144285는 웹 관리 화면의 문서화되지 않은 숨겨진 기능이다. 인증 없이 장비 장악과 명령 실행이 가능하며 제공된 수정본은 없다.",
+                      "status":  "ok",
+                      "due":  "",
+                      "ransomware":  false
+                  },
+                  {
+                      "id":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-09",
                       "src":  "cisa-adv",
                       "srcName":  "CISA 권고",
                       "tag":  "산업제어시스템",
-                      "title":  "Lantronix EDS5000, 인증 없는 루트 파일 쓰기 취약점",
-                      "titleOrig":  "Lantronix Inc. EDS5000",
-                      "link":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-05",
+                      "title":  "Tycon TPDIN-SC48-20, 인증 없이 릴레이 제어 가능",
+                      "titleOrig":  "Tycon Systems TPDIN-SC48-20",
+                      "link":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-09",
                       "date":  "2026-12-17",
                       "points":  [
-                                     "CVE-2026-147700은 TCP 8887 포트 서비스가 인증 없이 파일을 생성하는 결함이다.",
-                                     "기존 심볼릭 링크를 악용해 루트 권한으로 파일을 덮어쓸 수 있다."
+                                     "3.2.0 미만 펌웨어에 인증 누락, 하드코딩 자격증명 등 여러 취약점이 있다.",
+                                     "릴레이 무단 조작, 저장 자격증명 노출, 임의 코드 실행이 가능할 수 있다."
                                  ],
-                      "implication":  "EDS5000 펌웨어를 2.3.0.1R1 이상으로 올리고 TCP 8887 접근 제한을 점검해야 한다.",
-                      "summary":  "CVE-2026-147700은 TCP 8887 포트 서비스가 인증 없이 파일을 생성하는 결함이다. 기존 심볼릭 링크를 악용해 루트 권한으로 파일을 덮어쓸 수 있다.",
+                      "implication":  "펌웨어를 3.2.0 이상으로 갱신하고 장비가 외부망에 노출됐는지 점검해야 한다.",
+                      "summary":  "3.2.0 미만 펌웨어에 인증 누락, 하드코딩 자격증명 등 여러 취약점이 있다. 릴레이 무단 조작, 저장 자격증명 노출, 임의 코드 실행이 가능할 수 있다.",
+                      "status":  "ok",
+                      "due":  "",
+                      "ransomware":  false
+                  },
+                  {
+                      "id":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-01",
+                      "src":  "cisa-adv",
+                      "srcName":  "CISA 권고",
+                      "tag":  "인증",
+                      "title":  "Crebri ERP 비밀번호 재설정 결함, 계정 탈취 가능",
+                      "titleOrig":  "Crebri Technologies ERP",
+                      "link":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-01",
+                      "date":  "2026-12-17",
+                      "points":  [
+                                     "CVE-2026-147536은 인증 없이 모든 사용자의 재설정 토큰에 접근할 수 있는 결함이다.",
+                                     "전 버전이 영향을 받으며 수정 계획이 없는 것으로 안내됐다."
+                                 ],
+                      "implication":  "Crebri ERP 사용 여부를 확인하고 외부 접근 차단과 계정 변경 이력을 점검해야 한다.",
+                      "summary":  "CVE-2026-147536은 인증 없이 모든 사용자의 재설정 토큰에 접근할 수 있는 결함이다. 전 버전이 영향을 받으며 수정 계획이 없는 것으로 안내됐다.",
                       "status":  "ok",
                       "due":  "",
                       "ransomware":  false
@@ -663,6 +817,63 @@ window.NEWS = {
                       "ransomware":  false
                   },
                   {
+                      "id":  "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-351-01",
+                      "src":  "cisa-adv",
+                      "srcName":  "CISA 권고",
+                      "tag":  "취약점",
+                      "title":  "의료영상 도구 DCMTK의 서비스 거부 취약점",
+                      "titleOrig":  "OFFIS DCMTK",
+                      "link":  "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-351-01",
+                      "date":  "2026-12-17",
+                      "points":  [
+                                     "DCMTK에 범위 밖 읽기와 자원 할당 제한 미비 취약점이 있다.",
+                                     "원격에서 메모리 누수나 서비스 거부를 유발할 수 있으며 최신 커밋에 수정됐다."
+                                 ],
+                      "implication":  "의료영상 시스템의 DCMTK 사용 여부와 버전, 수정 코드 반영 여부를 점검해야 한다.",
+                      "summary":  "DCMTK에 범위 밖 읽기와 자원 할당 제한 미비 취약점이 있다. 원격에서 메모리 누수나 서비스 거부를 유발할 수 있으며 최신 커밋에 수정됐다.",
+                      "status":  "ok",
+                      "due":  "",
+                      "ransomware":  false
+                  },
+                  {
+                      "id":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-07",
+                      "src":  "cisa-adv",
+                      "srcName":  "CISA 권고",
+                      "tag":  "취약점",
+                      "title":  "Tenda HG15, 하드코딩 계정으로 관리자 권한 탈취",
+                      "titleOrig":  "Tenda Technology Co. HG15",
+                      "link":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-07",
+                      "date":  "2026-12-17",
+                      "points":  [
+                                     "HG15 4.0.0-260302 이하에 하드코딩 계정과 숨겨진 기능 취약점이 있다.",
+                                     "관리자 권한 획득과 방화벽 규칙 변경이 가능하며 제공된 수정본은 없다."
+                                 ],
+                      "implication":  "해당 장비의 사용 여부를 확인하고 Telnet·웹 관리 접근 차단이나 교체를 점검해야 한다.",
+                      "summary":  "HG15 4.0.0-260302 이하에 하드코딩 계정과 숨겨진 기능 취약점이 있다. 관리자 권한 획득과 방화벽 규칙 변경이 가능하며 제공된 수정본은 없다.",
+                      "status":  "ok",
+                      "due":  "",
+                      "ransomware":  false
+                  },
+                  {
+                      "id":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-05",
+                      "src":  "cisa-adv",
+                      "srcName":  "CISA 권고",
+                      "tag":  "산업제어시스템",
+                      "title":  "Lantronix EDS5000, 인증 없는 루트 파일 쓰기 취약점",
+                      "titleOrig":  "Lantronix Inc. EDS5000",
+                      "link":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-05",
+                      "date":  "2026-12-17",
+                      "points":  [
+                                     "CVE-2026-147700은 TCP 8887 포트 서비스가 인증 없이 파일을 생성하는 결함이다.",
+                                     "기존 심볼릭 링크를 악용해 루트 권한으로 파일을 덮어쓸 수 있다."
+                                 ],
+                      "implication":  "EDS5000 펌웨어를 2.3.0.1R1 이상으로 올리고 TCP 8887 접근 제한을 점검해야 한다.",
+                      "summary":  "CVE-2026-147700은 TCP 8887 포트 서비스가 인증 없이 파일을 생성하는 결함이다. 기존 심볼릭 링크를 악용해 루트 권한으로 파일을 덮어쓸 수 있다.",
+                      "status":  "ok",
+                      "due":  "",
+                      "ransomware":  false
+                  },
+                  {
                       "id":  "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-351-02",
                       "src":  "cisa-adv",
                       "srcName":  "CISA 권고",
@@ -701,60 +912,22 @@ window.NEWS = {
                       "ransomware":  false
                   },
                   {
-                      "id":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-01",
-                      "src":  "cisa-adv",
-                      "srcName":  "CISA 권고",
-                      "tag":  "인증",
-                      "title":  "Crebri ERP 비밀번호 재설정 결함, 계정 탈취 가능",
-                      "titleOrig":  "Crebri Technologies ERP",
-                      "link":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-01",
+                      "id":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-154269",
+                      "src":  "cisa-kev",
+                      "srcName":  "CISA KEV",
+                      "tag":  "접근통제",
+                      "title":  "Drupal Core JSON:API 권한 검증 누락으로 정보 노출",
+                      "titleOrig":  "CVE-2026-154269: Drupal Core Missing Authorization Vulnerability",
+                      "link":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-154269",
                       "date":  "2026-12-17",
                       "points":  [
-                                     "CVE-2026-147536은 인증 없이 모든 사용자의 재설정 토큰에 접근할 수 있는 결함이다.",
-                                     "전 버전이 영향을 받으며 수정 계획이 없는 것으로 안내됐다."
+                                     "JSON:API 구성요소가 일부 데이터와 값의 접근 제한을 충분히 적용하지 않는다.",
+                                     "미인증 원격 공격자가 제한된 정보를 열람할 수 있다. (CVE-2026-154269)"
                                  ],
-                      "implication":  "Crebri ERP 사용 여부를 확인하고 외부 접근 차단과 계정 변경 이력을 점검해야 한다.",
-                      "summary":  "CVE-2026-147536은 인증 없이 모든 사용자의 재설정 토큰에 접근할 수 있는 결함이다. 전 버전이 영향을 받으며 수정 계획이 없는 것으로 안내됐다.",
+                      "implication":  "Drupal 업데이트 적용 여부와 JSON:API 노출 범위를 점검해야 한다.",
+                      "summary":  "JSON:API 구성요소가 일부 데이터와 값의 접근 제한을 충분히 적용하지 않는다. 미인증 원격 공격자가 제한된 정보를 열람할 수 있다. (CVE-2026-154269)",
                       "status":  "ok",
-                      "due":  "",
-                      "ransomware":  false
-                  },
-                  {
-                      "id":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-06",
-                      "src":  "cisa-adv",
-                      "srcName":  "CISA 권고",
-                      "tag":  "취약점",
-                      "title":  "Netis MW5360 라우터 숨겨진 기능으로 장악 가능",
-                      "titleOrig":  "Netis Systems MW5360",
-                      "link":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-06",
-                      "date":  "2026-12-17",
-                      "points":  [
-                                     "CVE-2026-144285는 웹 관리 화면의 문서화되지 않은 숨겨진 기능이다.",
-                                     "인증 없이 장비 장악과 명령 실행이 가능하며 제공된 수정본은 없다."
-                                 ],
-                      "implication":  "V1.0.1.7563 이하 장비를 식별해 외부 관리 접근 차단이나 교체를 점검해야 한다.",
-                      "summary":  "CVE-2026-144285는 웹 관리 화면의 문서화되지 않은 숨겨진 기능이다. 인증 없이 장비 장악과 명령 실행이 가능하며 제공된 수정본은 없다.",
-                      "status":  "ok",
-                      "due":  "",
-                      "ransomware":  false
-                  },
-                  {
-                      "id":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-09",
-                      "src":  "cisa-adv",
-                      "srcName":  "CISA 권고",
-                      "tag":  "산업제어시스템",
-                      "title":  "Tycon TPDIN-SC48-20, 인증 없이 릴레이 제어 가능",
-                      "titleOrig":  "Tycon Systems TPDIN-SC48-20",
-                      "link":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-09",
-                      "date":  "2026-12-17",
-                      "points":  [
-                                     "3.2.0 미만 펌웨어에 인증 누락, 하드코딩 자격증명 등 여러 취약점이 있다.",
-                                     "릴레이 무단 조작, 저장 자격증명 노출, 임의 코드 실행이 가능할 수 있다."
-                                 ],
-                      "implication":  "펌웨어를 3.2.0 이상으로 갱신하고 장비가 외부망에 노출됐는지 점검해야 한다.",
-                      "summary":  "3.2.0 미만 펌웨어에 인증 누락, 하드코딩 자격증명 등 여러 취약점이 있다. 릴레이 무단 조작, 저장 자격증명 노출, 임의 코드 실행이 가능할 수 있다.",
-                      "status":  "ok",
-                      "due":  "",
+                      "due":  "2026-12-20",
                       "ransomware":  false
                   },
                   {
@@ -772,25 +945,6 @@ window.NEWS = {
                                  ],
                       "implication":  "PingAM의 셀프 가입 노출 여부와 보안 강화 설정, 예약 계정명 등록 이력을 점검해야 한다.",
                       "summary":  "예약된 신원과 일치하는 사용자명을 등록해 임시로 상승된 권한을 얻을 수 있다. 최상위 realm에 셀프 가입을 연 비강화 기본 자체 호스팅 환경이 영향받는다.",
-                      "status":  "ok",
-                      "due":  "2026-12-20",
-                      "ransomware":  false
-                  },
-                  {
-                      "id":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-154269",
-                      "src":  "cisa-kev",
-                      "srcName":  "CISA KEV",
-                      "tag":  "접근통제",
-                      "title":  "Drupal Core JSON:API 권한 검증 누락으로 정보 노출",
-                      "titleOrig":  "CVE-2026-154269: Drupal Core Missing Authorization Vulnerability",
-                      "link":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-154269",
-                      "date":  "2026-12-17",
-                      "points":  [
-                                     "JSON:API 구성요소가 일부 데이터와 값의 접근 제한을 충분히 적용하지 않는다.",
-                                     "미인증 원격 공격자가 제한된 정보를 열람할 수 있다. (CVE-2026-154269)"
-                                 ],
-                      "implication":  "Drupal 업데이트 적용 여부와 JSON:API 노출 범위를 점검해야 한다.",
-                      "summary":  "JSON:API 구성요소가 일부 데이터와 값의 접근 제한을 충분히 적용하지 않는다. 미인증 원격 공격자가 제한된 정보를 열람할 수 있다. (CVE-2026-154269)",
                       "status":  "ok",
                       "due":  "2026-12-20",
                       "ransomware":  false
@@ -815,6 +969,25 @@ window.NEWS = {
                       "ransomware":  false
                   },
                   {
+                      "id":  "https://www.boho.or.kr/kr/bbs/view.do?searchCnd=\u0026bbsId=B0000133\u0026searchWrd=\u0026menuNo=205020\u0026pageIndex=1\u0026categoryCode=\u0026nttId=73330",
+                      "src":  "kisa-notice",
+                      "srcName":  "KISA 보안공지",
+                      "tag":  "취약점",
+                      "title":  "Apache Tomcat 다수 취약점 보안 업데이트",
+                      "titleOrig":  "Apache 제품 보안 업데이트 권고",
+                      "link":  "https://www.boho.or.kr/kr/bbs/view.do?searchCnd=\u0026bbsId=B0000133\u0026searchWrd=\u0026menuNo=205020\u0026pageIndex=1\u0026categoryCode=\u0026nttId=73330",
+                      "date":  "2026-12-17",
+                      "points":  [
+                                     "요청 스머글링, 인증 우회, 자원 고갈 등 Tomcat 취약점 여러 건이 공개됐다.",
+                                     "영향받는 버전을 사용하는 경우 최신 버전 업데이트가 권고됐다."
+                                 ],
+                      "implication":  "내장형을 포함한 Tomcat 사용 현황을 파악하고 권고 버전 적용 여부를 점검해야 한다.",
+                      "summary":  "요청 스머글링, 인증 우회, 자원 고갈 등 Tomcat 취약점 여러 건이 공개됐다. 영향받는 버전을 사용하는 경우 최신 버전 업데이트가 권고됐다.",
+                      "status":  "ok",
+                      "due":  "",
+                      "ransomware":  false
+                  },
+                  {
                       "id":  "https://www.boho.or.kr/kr/bbs/view.do?searchCnd=\u0026bbsId=B0000133\u0026searchWrd=\u0026menuNo=205020\u0026pageIndex=1\u0026categoryCode=\u0026nttId=73331",
                       "src":  "kisa-notice",
                       "srcName":  "KISA 보안공지",
@@ -834,22 +1007,212 @@ window.NEWS = {
                       "ransomware":  false
                   },
                   {
-                      "id":  "https://www.boho.or.kr/kr/bbs/view.do?searchCnd=\u0026bbsId=B0000133\u0026searchWrd=\u0026menuNo=205020\u0026pageIndex=1\u0026categoryCode=\u0026nttId=73330",
-                      "src":  "kisa-notice",
-                      "srcName":  "KISA 보안공지",
+                      "id":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2022-26771",
+                      "src":  "cisa-kev",
+                      "srcName":  "CISA KEV",
                       "tag":  "취약점",
-                      "title":  "Apache Tomcat 다수 취약점 보안 업데이트",
-                      "titleOrig":  "Apache 제품 보안 업데이트 권고",
-                      "link":  "https://www.boho.or.kr/kr/bbs/view.do?searchCnd=\u0026bbsId=B0000133\u0026searchWrd=\u0026menuNo=205020\u0026pageIndex=1\u0026categoryCode=\u0026nttId=73330",
-                      "date":  "2026-12-17",
+                      "title":  "Apple 기기에서 커널 권한 코드 실행 가능한 취약점",
+                      "titleOrig":  "CVE-2022-26771: Apple Multiple Products Out-of-Bounds Write Vulnerability",
+                      "link":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2022-26771",
+                      "date":  "2026-12-16",
                       "points":  [
-                                     "요청 스머글링, 인증 우회, 자원 고갈 등 Tomcat 취약점 여러 건이 공개됐다.",
-                                     "영향받는 버전을 사용하는 경우 최신 버전 업데이트가 권고됐다."
+                                     "iOS, iPadOS, watchOS, tvOS의 IOSurfaceAccelerator에 메모리 손상 결함이 있다.",
+                                     "악성 앱이 커널 권한으로 임의 코드를 실행할 수 있다. (CVE-2022-26771)"
                                  ],
-                      "implication":  "내장형을 포함한 Tomcat 사용 현황을 파악하고 권고 버전 적용 여부를 점검해야 한다.",
-                      "summary":  "요청 스머글링, 인증 우회, 자원 고갈 등 Tomcat 취약점 여러 건이 공개됐다. 영향받는 버전을 사용하는 경우 최신 버전 업데이트가 권고됐다.",
+                      "implication":  "구버전 OS를 쓰는 Apple 기기를 식별해 업데이트 여부를 점검해야 한다.",
+                      "summary":  "iOS, iPadOS, watchOS, tvOS의 IOSurfaceAccelerator에 메모리 손상 결함이 있다. 악성 앱이 커널 권한으로 임의 코드를 실행할 수 있다. (CVE-2022-26771)",
                       "status":  "ok",
-                      "due":  "",
+                      "due":  "2026-12-19",
+                      "ransomware":  false
+                  },
+                  {
+                      "id":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2025-46337",
+                      "src":  "cisa-kev",
+                      "srcName":  "CISA KEV",
+                      "tag":  "취약점",
+                      "title":  "ADOdb PostgreSQL 연동 환경의 SQL 주입 취약점",
+                      "titleOrig":  "CVE-2025-46337: ADOdb SQL Injection Vulnerability",
+                      "link":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2025-46337",
+                      "date":  "2026-12-16",
+                      "points":  [
+                                     "PostgreSQL 연결에서 pg_insert_id()에 사용자 입력을 넘길 때 발생한다.",
+                                     "공격자가 임의의 SQL 문을 실행할 수 있다. (CVE-2025-46337)"
+                                 ],
+                      "implication":  "ADOdb를 포함한 애플리케이션을 식별하고 버전과 pg_insert_id() 호출부를 점검해야 한다.",
+                      "summary":  "PostgreSQL 연결에서 pg_insert_id()에 사용자 입력을 넘길 때 발생한다. 공격자가 임의의 SQL 문을 실행할 수 있다. (CVE-2025-46337)",
+                      "status":  "ok",
+                      "due":  "2026-12-19",
+                      "ransomware":  false
+                  },
+                  {
+                      "id":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-142383",
+                      "src":  "cisa-kev",
+                      "srcName":  "CISA KEV",
+                      "tag":  "취약점",
+                      "title":  "Fortinet FortiWeb 인증 우회 취약점, KEV 등재",
+                      "titleOrig":  "CVE-2026-142383: Fortinet FortiWeb Path Traversal Vulnerability",
+                      "link":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-142383",
+                      "date":  "2026-12-16",
+                      "points":  [
+                                     "CVE-2026-142383은 FortiWeb GUI에서 발생하는 경로 탐색 취약점이다.",
+                                     "원격 공격자가 인증을 우회해 관리자 권한으로 요청을 실행할 수 있다."
+                                 ],
+                      "implication":  "FortiWeb 패치 적용 여부와 GUI 접근 허용 범위, 관리자 작업 이력을 점검해야 한다.",
+                      "summary":  "CVE-2026-142383은 FortiWeb GUI에서 발생하는 경로 탐색 취약점이다. 원격 공격자가 인증을 우회해 관리자 권한으로 요청을 실행할 수 있다.",
+                      "status":  "ok",
+                      "due":  "2026-12-19",
+                      "ransomware":  false
+                  },
+                  {
+                      "id":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-120017",
+                      "src":  "cisa-kev",
+                      "srcName":  "CISA KEV",
+                      "tag":  "인증",
+                      "title":  "SAP NetWeaver 서명 검증 결함으로 인증 우회 가능",
+                      "titleOrig":  "CVE-2026-120017: SAP NetWeaver AS ABAP and ABAP Platform Improper Verification of Cryptographic Signature Vulnerability",
+                      "link":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-120017",
+                      "date":  "2026-12-16",
+                      "points":  [
+                                     "특정 설정에서 미인증 공격자가 특권 계정을 포함한 사용자를 사칭할 수 있다.",
+                                     "악용 시 시스템 전체가 장악되고 연결 시스템까지 영향받을 수 있다."
+                                 ],
+                      "implication":  "SAP NetWeaver AS ABAP의 CVE-2026-120017 패치와 관련 설정, 연결 시스템을 점검해야 한다.",
+                      "summary":  "특정 설정에서 미인증 공격자가 특권 계정을 포함한 사용자를 사칭할 수 있다. 악용 시 시스템 전체가 장악되고 연결 시스템까지 영향받을 수 있다.",
+                      "status":  "ok",
+                      "due":  "2026-12-19",
+                      "ransomware":  false
+                  },
+                  {
+                      "id":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2024-25608",
+                      "src":  "cisa-kev",
+                      "srcName":  "CISA KEV",
+                      "tag":  "피싱",
+                      "title":  "Liferay 오픈 리다이렉트로 외부 사이트 유도 가능",
+                      "titleOrig":  "CVE-2024-25608: Liferay Portal and DXP Open Redirect Vulnerability",
+                      "link":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2024-25608",
+                      "date":  "2026-12-16",
+                      "points":  [
+                                     "원격 공격자가 리다이렉트 검증을 우회할 수 있다.",
+                                     "사용자를 임의의 외부 URL로 보낼 수 있다. (CVE-2024-25608)"
+                                 ],
+                      "implication":  "Liferay Portal·DXP 패치 적용과 외부로 향하는 리다이렉트 로그를 점검해야 한다.",
+                      "summary":  "원격 공격자가 리다이렉트 검증을 우회할 수 있다. 사용자를 임의의 외부 URL로 보낼 수 있다. (CVE-2024-25608)",
+                      "status":  "ok",
+                      "due":  "2026-12-30",
+                      "ransomware":  false
+                  },
+                  {
+                      "id":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-86934",
+                      "src":  "cisa-kev",
+                      "srcName":  "CISA KEV",
+                      "tag":  "접근통제",
+                      "title":  "FileMaker Server, 비활성화한 XML 웹 게시 우회 접근",
+                      "titleOrig":  "CVE-2026-86934: Claris FileMaker Server Authorization Bypass Through User-Controlled Key Vulnerability",
+                      "link":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-86934",
+                      "date":  "2026-12-16",
+                      "points":  [
+                                     "확장 권한 헤더를 담은 요청이 XML 맞춤 웹 게시 비활성화 설정을 우회할 수 있다.",
+                                     "이를 통해 XML Web Publishing 인터페이스에 접근할 수 있다. (CVE-2026-86934)"
+                                 ],
+                      "implication":  "Claris FileMaker Server의 패치 적용 여부와 XML 게시 인터페이스 접근 기록을 점검해야 한다.",
+                      "summary":  "확장 권한 헤더를 담은 요청이 XML 맞춤 웹 게시 비활성화 설정을 우회할 수 있다. 이를 통해 XML Web Publishing 인터페이스에 접근할 수 있다. (CVE-2026-86934)",
+                      "status":  "ok",
+                      "due":  "2026-12-19",
+                      "ransomware":  false
+                  },
+                  {
+                      "id":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2025-29927",
+                      "src":  "cisa-kev",
+                      "srcName":  "CISA KEV",
+                      "tag":  "접근통제",
+                      "title":  "Next.js 미들웨어 권한 검사 우회 취약점",
+                      "titleOrig":  "CVE-2025-29927: Vercel Next.js Improper Authorization Vulnerability",
+                      "link":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2025-29927",
+                      "date":  "2026-12-16",
+                      "points":  [
+                                     "미들웨어로 권한을 검사하는 애플리케이션에서 검사가 우회될 수 있다.",
+                                     "보호된 리소스에 비인가 접근이 가능해질 수 있다. (CVE-2025-29927)"
+                                 ],
+                      "implication":  "Next.js 버전을 확인하고 미들웨어에만 의존하는 권한 검사 구조를 점검해야 한다.",
+                      "summary":  "미들웨어로 권한을 검사하는 애플리케이션에서 검사가 우회될 수 있다. 보호된 리소스에 비인가 접근이 가능해질 수 있다. (CVE-2025-29927)",
+                      "status":  "ok",
+                      "due":  "2026-12-19",
+                      "ransomware":  false
+                  },
+                  {
+                      "id":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2024-38474",
+                      "src":  "cisa-kev",
+                      "srcName":  "CISA KEV",
+                      "tag":  "취약점",
+                      "title":  "Apache mod_rewrite 결함, 스크립트 실행·소스 노출",
+                      "titleOrig":  "CVE-2024-38474: Apache HTTP Server Improper Encoding or Escaping of Output Vulnerability",
+                      "link":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2024-38474",
+                      "date":  "2026-12-16",
+                      "points":  [
+                                     "URL로 직접 접근할 수 없는 허용 디렉터리의 스크립트가 실행될 수 있다.",
+                                     "CGI 스크립트 소스가 노출될 수 있으며, 악용 여부는 rewrite 설정에 달려 있다."
+                                 ],
+                      "implication":  "Apache HTTP Server 버전과 mod_rewrite 규칙 구성을 점검해야 한다.",
+                      "summary":  "URL로 직접 접근할 수 없는 허용 디렉터리의 스크립트가 실행될 수 있다. CGI 스크립트 소스가 노출될 수 있으며, 악용 여부는 rewrite 설정에 달려 있다.",
+                      "status":  "ok",
+                      "due":  "2026-12-19",
+                      "ransomware":  false
+                  },
+                  {
+                      "id":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-145705",
+                      "src":  "cisa-kev",
+                      "srcName":  "CISA KEV",
+                      "tag":  "취약점",
+                      "title":  "Windows HTTP.sys 메모리 정보 노출 취약점, KEV 등재",
+                      "titleOrig":  "CVE-2026-145705: Microsoft Windows Out-of-bounds Read Vulnerability",
+                      "link":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-145705",
+                      "date":  "2026-12-16",
+                      "points":  [
+                                     "CVE-2026-145705는 Windows HTTP.sys의 범위 밖 읽기 취약점이다.",
+                                     "조작한 HTTP 요청으로 인증 없이 민감한 메모리 내용을 빼낼 수 있다."
+                                 ],
+                      "implication":  "HTTP 요청을 받는 Windows 서버, 특히 외부 노출 서버의 보안 업데이트를 점검해야 한다.",
+                      "summary":  "CVE-2026-145705는 Windows HTTP.sys의 범위 밖 읽기 취약점이다. 조작한 HTTP 요청으로 인증 없이 민감한 메모리 내용을 빼낼 수 있다.",
+                      "status":  "ok",
+                      "due":  "2026-12-19",
+                      "ransomware":  false
+                  },
+                  {
+                      "id":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2025-4388",
+                      "src":  "cisa-kev",
+                      "srcName":  "CISA KEV",
+                      "tag":  "취약점",
+                      "title":  "Liferay 마켓플레이스 앱 관리자의 반사형 XSS",
+                      "titleOrig":  "CVE-2025-4388: Liferay Portal and DXP Cross-Site Scripting Vulnerability",
+                      "link":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2025-4388",
+                      "date":  "2026-12-16",
+                      "points":  [
+                                     "Marketplace App Manager 구성요소에서 발생하는 취약점이다.",
+                                     "미인증 원격 공격자가 사용자 브라우저에서 JavaScript를 실행시킬 수 있다."
+                                 ],
+                      "implication":  "Liferay Portal·DXP의 CVE-2025-4388 패치 적용 여부를 점검해야 한다.",
+                      "summary":  "Marketplace App Manager 구성요소에서 발생하는 취약점이다. 미인증 원격 공격자가 사용자 브라우저에서 JavaScript를 실행시킬 수 있다.",
+                      "status":  "ok",
+                      "due":  "2026-12-19",
+                      "ransomware":  false
+                  },
+                  {
+                      "id":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2022-0342",
+                      "src":  "cisa-kev",
+                      "srcName":  "CISA KEV",
+                      "tag":  "인증",
+                      "title":  "Zyxel 방화벽 웹 인증 우회 취약점, KEV 등재",
+                      "titleOrig":  "CVE-2022-0342: Zyxel Multiple Firewalls Improper Authentication Vulnerability",
+                      "link":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2022-0342",
+                      "date":  "2026-12-16",
+                      "points":  [
+                                     "CVE-2022-0342는 CGI 프로그램의 접근통제 미흡으로 생긴 인증 취약점이다.",
+                                     "USG, ATP, VPN 등에서 원격 공격자가 인증 없이 관리자 권한을 얻을 수 있다."
+                                 ],
+                      "implication":  "Zyxel 방화벽의 패치 적용과 관리 화면의 외부 노출 여부를 점검해야 한다.",
+                      "summary":  "CVE-2022-0342는 CGI 프로그램의 접근통제 미흡으로 생긴 인증 취약점이다. USG, ATP, VPN 등에서 원격 공격자가 인증 없이 관리자 권한을 얻을 수 있다.",
+                      "status":  "ok",
+                      "due":  "2026-12-19",
                       "ransomware":  false
                   },
                   {
@@ -910,25 +1273,6 @@ window.NEWS = {
                       "ransomware":  false
                   },
                   {
-                      "id":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-86934",
-                      "src":  "cisa-kev",
-                      "srcName":  "CISA KEV",
-                      "tag":  "접근통제",
-                      "title":  "FileMaker Server, 비활성화한 XML 웹 게시 우회 접근",
-                      "titleOrig":  "CVE-2026-86934: Claris FileMaker Server Authorization Bypass Through User-Controlled Key Vulnerability",
-                      "link":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-86934",
-                      "date":  "2026-12-16",
-                      "points":  [
-                                     "확장 권한 헤더를 담은 요청이 XML 맞춤 웹 게시 비활성화 설정을 우회할 수 있다.",
-                                     "이를 통해 XML Web Publishing 인터페이스에 접근할 수 있다. (CVE-2026-86934)"
-                                 ],
-                      "implication":  "Claris FileMaker Server의 패치 적용 여부와 XML 게시 인터페이스 접근 기록을 점검해야 한다.",
-                      "summary":  "확장 권한 헤더를 담은 요청이 XML 맞춤 웹 게시 비활성화 설정을 우회할 수 있다. 이를 통해 XML Web Publishing 인터페이스에 접근할 수 있다. (CVE-2026-86934)",
-                      "status":  "ok",
-                      "due":  "2026-12-19",
-                      "ransomware":  false
-                  },
-                  {
                       "id":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2025-54249",
                       "src":  "cisa-kev",
                       "srcName":  "CISA KEV",
@@ -948,44 +1292,6 @@ window.NEWS = {
                       "ransomware":  false
                   },
                   {
-                      "id":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2025-4388",
-                      "src":  "cisa-kev",
-                      "srcName":  "CISA KEV",
-                      "tag":  "취약점",
-                      "title":  "Liferay 마켓플레이스 앱 관리자의 반사형 XSS",
-                      "titleOrig":  "CVE-2025-4388: Liferay Portal and DXP Cross-Site Scripting Vulnerability",
-                      "link":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2025-4388",
-                      "date":  "2026-12-16",
-                      "points":  [
-                                     "Marketplace App Manager 구성요소에서 발생하는 취약점이다.",
-                                     "미인증 원격 공격자가 사용자 브라우저에서 JavaScript를 실행시킬 수 있다."
-                                 ],
-                      "implication":  "Liferay Portal·DXP의 CVE-2025-4388 패치 적용 여부를 점검해야 한다.",
-                      "summary":  "Marketplace App Manager 구성요소에서 발생하는 취약점이다. 미인증 원격 공격자가 사용자 브라우저에서 JavaScript를 실행시킬 수 있다.",
-                      "status":  "ok",
-                      "due":  "2026-12-19",
-                      "ransomware":  false
-                  },
-                  {
-                      "id":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2022-0342",
-                      "src":  "cisa-kev",
-                      "srcName":  "CISA KEV",
-                      "tag":  "인증",
-                      "title":  "Zyxel 방화벽 웹 인증 우회 취약점, KEV 등재",
-                      "titleOrig":  "CVE-2022-0342: Zyxel Multiple Firewalls Improper Authentication Vulnerability",
-                      "link":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2022-0342",
-                      "date":  "2026-12-16",
-                      "points":  [
-                                     "CVE-2022-0342는 CGI 프로그램의 접근통제 미흡으로 생긴 인증 취약점이다.",
-                                     "USG, ATP, VPN 등에서 원격 공격자가 인증 없이 관리자 권한을 얻을 수 있다."
-                                 ],
-                      "implication":  "Zyxel 방화벽의 패치 적용과 관리 화면의 외부 노출 여부를 점검해야 한다.",
-                      "summary":  "CVE-2022-0342는 CGI 프로그램의 접근통제 미흡으로 생긴 인증 취약점이다. USG, ATP, VPN 등에서 원격 공격자가 인증 없이 관리자 권한을 얻을 수 있다.",
-                      "status":  "ok",
-                      "due":  "2026-12-19",
-                      "ransomware":  false
-                  },
-                  {
                       "id":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2025-4576",
                       "src":  "cisa-kev",
                       "srcName":  "CISA KEV",
@@ -1000,6 +1306,44 @@ window.NEWS = {
                                  ],
                       "implication":  "Liferay Portal·DXP의 블로그 기능 사용 여부와 패치 적용 상태를 점검해야 한다.",
                       "summary":  "미인증 원격 공격자가 블로그 표지 이미지 설명에 JavaScript를 주입할 수 있다. 주입된 스크립트는 사용자 브라우저에서 실행될 수 있다. (CVE-2025-4576)",
+                      "status":  "ok",
+                      "due":  "2026-12-19",
+                      "ransomware":  false
+                  },
+                  {
+                      "id":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2023-45648",
+                      "src":  "cisa-kev",
+                      "srcName":  "CISA KEV",
+                      "tag":  "취약점",
+                      "title":  "Apache Tomcat 요청 스머글링 취약점, KEV 등재",
+                      "titleOrig":  "CVE-2023-45648: Apache Tomcat Improper Input Validation Vulnerability",
+                      "link":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2023-45648",
+                      "date":  "2026-12-16",
+                      "points":  [
+                                     "CVE-2023-45648은 HTTP 트레일러 헤더 파싱 시 입력 검증이 미흡한 취약점이다.",
+                                     "리버스 프록시 뒤에 배치된 경우 인증 없이 요청 스머글링이 가능할 수 있다."
+                                 ],
+                      "implication":  "리버스 프록시와 연동한 Tomcat의 버전과 보안 패치 적용 여부를 점검해야 한다.",
+                      "summary":  "CVE-2023-45648은 HTTP 트레일러 헤더 파싱 시 입력 검증이 미흡한 취약점이다. 리버스 프록시 뒤에 배치된 경우 인증 없이 요청 스머글링이 가능할 수 있다.",
+                      "status":  "ok",
+                      "due":  "2026-12-19",
+                      "ransomware":  false
+                  },
+                  {
+                      "id":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-131524",
+                      "src":  "cisa-kev",
+                      "srcName":  "CISA KEV",
+                      "tag":  "취약점",
+                      "title":  "Cisco ASA·FTD 원격 코드 실행 취약점, KEV 등재",
+                      "titleOrig":  "CVE-2026-131524: Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software Heap-based Buffer Overflow Vulnerability",
+                      "link":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-131524",
+                      "date":  "2026-12-16",
+                      "points":  [
+                                     "CVE-2026-131524는 ASA 및 FTD 소프트웨어의 힙 기반 버퍼 오버플로다.",
+                                     "인증되지 않은 원격 공격자가 장비에서 임의 코드를 실행할 수 있다."
+                                 ],
+                      "implication":  "Cisco ASA·FTD 장비의 영향 버전을 확인하고 패치 적용과 침해 흔적을 점검해야 한다.",
+                      "summary":  "CVE-2026-131524는 ASA 및 FTD 소프트웨어의 힙 기반 버퍼 오버플로다. 인증되지 않은 원격 공격자가 장비에서 임의 코드를 실행할 수 있다.",
                       "status":  "ok",
                       "due":  "2026-12-19",
                       "ransomware":  false
@@ -1043,39 +1387,20 @@ window.NEWS = {
                       "ransomware":  false
                   },
                   {
-                      "id":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-131524",
+                      "id":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2022-32793",
                       "src":  "cisa-kev",
                       "srcName":  "CISA KEV",
                       "tag":  "취약점",
-                      "title":  "Cisco ASA·FTD 원격 코드 실행 취약점, KEV 등재",
-                      "titleOrig":  "CVE-2026-131524: Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software Heap-based Buffer Overflow Vulnerability",
-                      "link":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-131524",
+                      "title":  "Apple GPU 드라이버 취약점, 커널 메모리 노출 가능",
+                      "titleOrig":  "CVE-2022-32793: Apple Multiple Products Out-of-Bounds Write Vulnerability",
+                      "link":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2022-32793",
                       "date":  "2026-12-16",
                       "points":  [
-                                     "CVE-2026-131524는 ASA 및 FTD 소프트웨어의 힙 기반 버퍼 오버플로다.",
-                                     "인증되지 않은 원격 공격자가 장비에서 임의 코드를 실행할 수 있다."
+                                     "iOS, iPadOS, macOS, tvOS, watchOS의 범위 밖 쓰기 취약점이다.",
+                                     "앱이 커널 메모리를 노출시킬 수 있다. (CVE-2022-32793)"
                                  ],
-                      "implication":  "Cisco ASA·FTD 장비의 영향 버전을 확인하고 패치 적용과 침해 흔적을 점검해야 한다.",
-                      "summary":  "CVE-2026-131524는 ASA 및 FTD 소프트웨어의 힙 기반 버퍼 오버플로다. 인증되지 않은 원격 공격자가 장비에서 임의 코드를 실행할 수 있다.",
-                      "status":  "ok",
-                      "due":  "2026-12-19",
-                      "ransomware":  false
-                  },
-                  {
-                      "id":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2023-45648",
-                      "src":  "cisa-kev",
-                      "srcName":  "CISA KEV",
-                      "tag":  "취약점",
-                      "title":  "Apache Tomcat 요청 스머글링 취약점, KEV 등재",
-                      "titleOrig":  "CVE-2023-45648: Apache Tomcat Improper Input Validation Vulnerability",
-                      "link":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2023-45648",
-                      "date":  "2026-12-16",
-                      "points":  [
-                                     "CVE-2023-45648은 HTTP 트레일러 헤더 파싱 시 입력 검증이 미흡한 취약점이다.",
-                                     "리버스 프록시 뒤에 배치된 경우 인증 없이 요청 스머글링이 가능할 수 있다."
-                                 ],
-                      "implication":  "리버스 프록시와 연동한 Tomcat의 버전과 보안 패치 적용 여부를 점검해야 한다.",
-                      "summary":  "CVE-2023-45648은 HTTP 트레일러 헤더 파싱 시 입력 검증이 미흡한 취약점이다. 리버스 프록시 뒤에 배치된 경우 인증 없이 요청 스머글링이 가능할 수 있다.",
+                      "implication":  "업무용 Apple 기기의 OS가 해당 취약점이 수정된 버전인지 점검해야 한다.",
+                      "summary":  "iOS, iPadOS, macOS, tvOS, watchOS의 범위 밖 쓰기 취약점이다. 앱이 커널 메모리를 노출시킬 수 있다. (CVE-2022-32793)",
                       "status":  "ok",
                       "due":  "2026-12-19",
                       "ransomware":  false
@@ -1097,386 +1422,6 @@ window.NEWS = {
                       "summary":  "미인증 공격자가 /api/v1/settings 엔드포인트로 설정에 접근할 수 있다. 다른 민감 설정은 숨겨지지만 passwordPattern 설정은 노출된다.",
                       "status":  "ok",
                       "due":  "2026-12-19",
-                      "ransomware":  false
-                  },
-                  {
-                      "id":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2022-32793",
-                      "src":  "cisa-kev",
-                      "srcName":  "CISA KEV",
-                      "tag":  "취약점",
-                      "title":  "Apple GPU 드라이버 취약점, 커널 메모리 노출 가능",
-                      "titleOrig":  "CVE-2022-32793: Apple Multiple Products Out-of-Bounds Write Vulnerability",
-                      "link":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2022-32793",
-                      "date":  "2026-12-16",
-                      "points":  [
-                                     "iOS, iPadOS, macOS, tvOS, watchOS의 범위 밖 쓰기 취약점이다.",
-                                     "앱이 커널 메모리를 노출시킬 수 있다. (CVE-2022-32793)"
-                                 ],
-                      "implication":  "업무용 Apple 기기의 OS가 해당 취약점이 수정된 버전인지 점검해야 한다.",
-                      "summary":  "iOS, iPadOS, macOS, tvOS, watchOS의 범위 밖 쓰기 취약점이다. 앱이 커널 메모리를 노출시킬 수 있다. (CVE-2022-32793)",
-                      "status":  "ok",
-                      "due":  "2026-12-19",
-                      "ransomware":  false
-                  },
-                  {
-                      "id":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-145705",
-                      "src":  "cisa-kev",
-                      "srcName":  "CISA KEV",
-                      "tag":  "취약점",
-                      "title":  "Windows HTTP.sys 메모리 정보 노출 취약점, KEV 등재",
-                      "titleOrig":  "CVE-2026-145705: Microsoft Windows Out-of-bounds Read Vulnerability",
-                      "link":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-145705",
-                      "date":  "2026-12-16",
-                      "points":  [
-                                     "CVE-2026-145705는 Windows HTTP.sys의 범위 밖 읽기 취약점이다.",
-                                     "조작한 HTTP 요청으로 인증 없이 민감한 메모리 내용을 빼낼 수 있다."
-                                 ],
-                      "implication":  "HTTP 요청을 받는 Windows 서버, 특히 외부 노출 서버의 보안 업데이트를 점검해야 한다.",
-                      "summary":  "CVE-2026-145705는 Windows HTTP.sys의 범위 밖 읽기 취약점이다. 조작한 HTTP 요청으로 인증 없이 민감한 메모리 내용을 빼낼 수 있다.",
-                      "status":  "ok",
-                      "due":  "2026-12-19",
-                      "ransomware":  false
-                  },
-                  {
-                      "id":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-142383",
-                      "src":  "cisa-kev",
-                      "srcName":  "CISA KEV",
-                      "tag":  "취약점",
-                      "title":  "Fortinet FortiWeb 인증 우회 취약점, KEV 등재",
-                      "titleOrig":  "CVE-2026-142383: Fortinet FortiWeb Path Traversal Vulnerability",
-                      "link":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-142383",
-                      "date":  "2026-12-16",
-                      "points":  [
-                                     "CVE-2026-142383은 FortiWeb GUI에서 발생하는 경로 탐색 취약점이다.",
-                                     "원격 공격자가 인증을 우회해 관리자 권한으로 요청을 실행할 수 있다."
-                                 ],
-                      "implication":  "FortiWeb 패치 적용 여부와 GUI 접근 허용 범위, 관리자 작업 이력을 점검해야 한다.",
-                      "summary":  "CVE-2026-142383은 FortiWeb GUI에서 발생하는 경로 탐색 취약점이다. 원격 공격자가 인증을 우회해 관리자 권한으로 요청을 실행할 수 있다.",
-                      "status":  "ok",
-                      "due":  "2026-12-19",
-                      "ransomware":  false
-                  },
-                  {
-                      "id":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-120017",
-                      "src":  "cisa-kev",
-                      "srcName":  "CISA KEV",
-                      "tag":  "인증",
-                      "title":  "SAP NetWeaver 서명 검증 결함으로 인증 우회 가능",
-                      "titleOrig":  "CVE-2026-120017: SAP NetWeaver AS ABAP and ABAP Platform Improper Verification of Cryptographic Signature Vulnerability",
-                      "link":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-120017",
-                      "date":  "2026-12-16",
-                      "points":  [
-                                     "특정 설정에서 미인증 공격자가 특권 계정을 포함한 사용자를 사칭할 수 있다.",
-                                     "악용 시 시스템 전체가 장악되고 연결 시스템까지 영향받을 수 있다."
-                                 ],
-                      "implication":  "SAP NetWeaver AS ABAP의 CVE-2026-120017 패치와 관련 설정, 연결 시스템을 점검해야 한다.",
-                      "summary":  "특정 설정에서 미인증 공격자가 특권 계정을 포함한 사용자를 사칭할 수 있다. 악용 시 시스템 전체가 장악되고 연결 시스템까지 영향받을 수 있다.",
-                      "status":  "ok",
-                      "due":  "2026-12-19",
-                      "ransomware":  false
-                  },
-                  {
-                      "id":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2022-26771",
-                      "src":  "cisa-kev",
-                      "srcName":  "CISA KEV",
-                      "tag":  "취약점",
-                      "title":  "Apple 기기에서 커널 권한 코드 실행 가능한 취약점",
-                      "titleOrig":  "CVE-2022-26771: Apple Multiple Products Out-of-Bounds Write Vulnerability",
-                      "link":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2022-26771",
-                      "date":  "2026-12-16",
-                      "points":  [
-                                     "iOS, iPadOS, watchOS, tvOS의 IOSurfaceAccelerator에 메모리 손상 결함이 있다.",
-                                     "악성 앱이 커널 권한으로 임의 코드를 실행할 수 있다. (CVE-2022-26771)"
-                                 ],
-                      "implication":  "구버전 OS를 쓰는 Apple 기기를 식별해 업데이트 여부를 점검해야 한다.",
-                      "summary":  "iOS, iPadOS, watchOS, tvOS의 IOSurfaceAccelerator에 메모리 손상 결함이 있다. 악성 앱이 커널 권한으로 임의 코드를 실행할 수 있다. (CVE-2022-26771)",
-                      "status":  "ok",
-                      "due":  "2026-12-19",
-                      "ransomware":  false
-                  },
-                  {
-                      "id":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2025-46337",
-                      "src":  "cisa-kev",
-                      "srcName":  "CISA KEV",
-                      "tag":  "취약점",
-                      "title":  "ADOdb PostgreSQL 연동 환경의 SQL 주입 취약점",
-                      "titleOrig":  "CVE-2025-46337: ADOdb SQL Injection Vulnerability",
-                      "link":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2025-46337",
-                      "date":  "2026-12-16",
-                      "points":  [
-                                     "PostgreSQL 연결에서 pg_insert_id()에 사용자 입력을 넘길 때 발생한다.",
-                                     "공격자가 임의의 SQL 문을 실행할 수 있다. (CVE-2025-46337)"
-                                 ],
-                      "implication":  "ADOdb를 포함한 애플리케이션을 식별하고 버전과 pg_insert_id() 호출부를 점검해야 한다.",
-                      "summary":  "PostgreSQL 연결에서 pg_insert_id()에 사용자 입력을 넘길 때 발생한다. 공격자가 임의의 SQL 문을 실행할 수 있다. (CVE-2025-46337)",
-                      "status":  "ok",
-                      "due":  "2026-12-19",
-                      "ransomware":  false
-                  },
-                  {
-                      "id":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2025-29927",
-                      "src":  "cisa-kev",
-                      "srcName":  "CISA KEV",
-                      "tag":  "접근통제",
-                      "title":  "Next.js 미들웨어 권한 검사 우회 취약점",
-                      "titleOrig":  "CVE-2025-29927: Vercel Next.js Improper Authorization Vulnerability",
-                      "link":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2025-29927",
-                      "date":  "2026-12-16",
-                      "points":  [
-                                     "미들웨어로 권한을 검사하는 애플리케이션에서 검사가 우회될 수 있다.",
-                                     "보호된 리소스에 비인가 접근이 가능해질 수 있다. (CVE-2025-29927)"
-                                 ],
-                      "implication":  "Next.js 버전을 확인하고 미들웨어에만 의존하는 권한 검사 구조를 점검해야 한다.",
-                      "summary":  "미들웨어로 권한을 검사하는 애플리케이션에서 검사가 우회될 수 있다. 보호된 리소스에 비인가 접근이 가능해질 수 있다. (CVE-2025-29927)",
-                      "status":  "ok",
-                      "due":  "2026-12-19",
-                      "ransomware":  false
-                  },
-                  {
-                      "id":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2024-38474",
-                      "src":  "cisa-kev",
-                      "srcName":  "CISA KEV",
-                      "tag":  "취약점",
-                      "title":  "Apache mod_rewrite 결함, 스크립트 실행·소스 노출",
-                      "titleOrig":  "CVE-2024-38474: Apache HTTP Server Improper Encoding or Escaping of Output Vulnerability",
-                      "link":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2024-38474",
-                      "date":  "2026-12-16",
-                      "points":  [
-                                     "URL로 직접 접근할 수 없는 허용 디렉터리의 스크립트가 실행될 수 있다.",
-                                     "CGI 스크립트 소스가 노출될 수 있으며, 악용 여부는 rewrite 설정에 달려 있다."
-                                 ],
-                      "implication":  "Apache HTTP Server 버전과 mod_rewrite 규칙 구성을 점검해야 한다.",
-                      "summary":  "URL로 직접 접근할 수 없는 허용 디렉터리의 스크립트가 실행될 수 있다. CGI 스크립트 소스가 노출될 수 있으며, 악용 여부는 rewrite 설정에 달려 있다.",
-                      "status":  "ok",
-                      "due":  "2026-12-19",
-                      "ransomware":  false
-                  },
-                  {
-                      "id":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2024-25608",
-                      "src":  "cisa-kev",
-                      "srcName":  "CISA KEV",
-                      "tag":  "피싱",
-                      "title":  "Liferay 오픈 리다이렉트로 외부 사이트 유도 가능",
-                      "titleOrig":  "CVE-2024-25608: Liferay Portal and DXP Open Redirect Vulnerability",
-                      "link":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2024-25608",
-                      "date":  "2026-12-16",
-                      "points":  [
-                                     "원격 공격자가 리다이렉트 검증을 우회할 수 있다.",
-                                     "사용자를 임의의 외부 URL로 보낼 수 있다. (CVE-2024-25608)"
-                                 ],
-                      "implication":  "Liferay Portal·DXP 패치 적용과 외부로 향하는 리다이렉트 로그를 점검해야 한다.",
-                      "summary":  "원격 공격자가 리다이렉트 검증을 우회할 수 있다. 사용자를 임의의 외부 URL로 보낼 수 있다. (CVE-2024-25608)",
-                      "status":  "ok",
-                      "due":  "2026-12-30",
-                      "ransomware":  false
-                  },
-                  {
-                      "id":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-16",
-                      "src":  "cisa-adv",
-                      "srcName":  "CISA 권고",
-                      "tag":  "취약점",
-                      "title":  "지멘스 Plant Simulation, 악성 파일 코드 실행 위험",
-                      "titleOrig":  "Siemens Tecnomatix Plant Simulation",
-                      "link":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-16",
-                      "date":  "2026-12-15",
-                      "points":  [
-                                     "조작된 SPP 파일을 열면 프로그램 중단이나 임의 코드 실행이 발생할 수 있다.",
-                                     "CVE-2026-121004, 121005이며 2504.0021, 2606.0008에서 해결됐다."
-                                 ],
-                      "implication":  "Plant Simulation 버전을 업데이트하고 출처가 불분명한 SPP 파일의 반입·실행을 점검해야 한다.",
-                      "summary":  "조작된 SPP 파일을 열면 프로그램 중단이나 임의 코드 실행이 발생할 수 있다. CVE-2026-121004, 121005이며 2504.0021, 2606.0008에서 해결됐다.",
-                      "status":  "ok",
-                      "due":  "",
-                      "ransomware":  false
-                  },
-                  {
-                      "id":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-12",
-                      "src":  "cisa-adv",
-                      "srcName":  "CISA 권고",
-                      "tag":  "산업제어시스템",
-                      "title":  "Siemens SICAM FCM Configurator 경로 탐색 결함",
-                      "titleOrig":  "Siemens SICAM FCM Configurator",
-                      "link":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-12",
-                      "date":  "2026-12-15",
-                      "points":  [
-                                     "CVE-2026-121879로 로컬 파일을 덮어써 임의 코드 실행까지 이어질 수 있다.",
-                                     "전 버전이 영향을 받으며 현재 수정본이 없어 완화 조치가 권고됐다."
-                                 ],
-                      "implication":  "해당 도구를 쓰는 PC의 네트워크 접근 제한과 Siemens 완화 조치 적용을 점검해야 한다.",
-                      "summary":  "CVE-2026-121879로 로컬 파일을 덮어써 임의 코드 실행까지 이어질 수 있다. 전 버전이 영향을 받으며 현재 수정본이 없어 완화 조치가 권고됐다.",
-                      "status":  "ok",
-                      "due":  "",
-                      "ransomware":  false
-                  },
-                  {
-                      "id":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-14",
-                      "src":  "cisa-adv",
-                      "srcName":  "CISA 권고",
-                      "tag":  "산업제어시스템",
-                      "title":  "지멘스 S7 PLC 웹서버에 HTTP 요청 스머글링 취약점",
-                      "titleOrig":  "Siemens SIMATIC S7 PLCs Web Server",
-                      "link":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-14",
-                      "date":  "2026-12-15",
-                      "points":  [
-                                     "CVE-2026-64978, 64979로 기밀성과 무결성이 침해될 수 있다.",
-                                     "중간 HTTP 프록시 뒤에 배치한 경우에만 영향이 있으며 직접 접속 환경은 해당 없다."
-                                 ],
-                      "implication":  "PLC 웹서버 앞단의 프록시 사용 여부를 확인하고 최신 버전 적용과 완화 조치를 점검해야 한다.",
-                      "summary":  "CVE-2026-64978, 64979로 기밀성과 무결성이 침해될 수 있다. 중간 HTTP 프록시 뒤에 배치한 경우에만 영향이 있으며 직접 접속 환경은 해당 없다.",
-                      "status":  "ok",
-                      "due":  "",
-                      "ransomware":  false
-                  },
-                  {
-                      "id":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-05",
-                      "src":  "cisa-adv",
-                      "srcName":  "CISA 권고",
-                      "tag":  "인증",
-                      "title":  "슈나이더 PLES, DB 자격증명 탈취 취약점",
-                      "titleOrig":  "Schneider Electric PowerLogic Engineering Suite",
-                      "link":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-05",
-                      "date":  "2026-12-15",
-                      "points":  [
-                                     "CVE-2026-132613으로 낮은 권한의 로컬 사용자가 DB 자격증명을 복구할 수 있다.",
-                                     "PowerLogic Engineering Suite 2.36.3 버전에서 수정됐다."
-                                 ],
-                      "implication":  "PLES를 2.36.3으로 업데이트하고 설치 PC의 로컬 계정 접근 권한을 점검해야 한다.",
-                      "summary":  "CVE-2026-132613으로 낮은 권한의 로컬 사용자가 DB 자격증명을 복구할 수 있다. PowerLogic Engineering Suite 2.36.3 버전에서 수정됐다.",
-                      "status":  "ok",
-                      "due":  "",
-                      "ransomware":  false
-                  },
-                  {
-                      "id":  "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-349-01",
-                      "src":  "cisa-adv",
-                      "srcName":  "CISA 권고",
-                      "tag":  "접근통제",
-                      "title":  "IP 간호사 호출 시스템, 인증 없이 설정 변경 가능",
-                      "titleOrig":  "Advance Care IP Nurse Call System",
-                      "link":  "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-349-01",
-                      "date":  "2026-12-15",
-                      "points":  [
-                                     "CVE-2026-146700은 웹 관리화면의 일부 설정 기능에 인증이 없는 취약점이다.",
-                                     "현재 제공되는 패치가 없으며, 제조사는 CISA의 협력 요청에 응답하지 않았다."
-                                 ],
-                      "implication":  "해당 호출 시스템의 관리화면 접근을 제한하고 제조사 고객지원을 통해 대응책을 점검해야 한다.",
-                      "summary":  "CVE-2026-146700은 웹 관리화면의 일부 설정 기능에 인증이 없는 취약점이다. 현재 제공되는 패치가 없으며, 제조사는 CISA의 협력 요청에 응답하지 않았다.",
-                      "status":  "ok",
-                      "due":  "",
-                      "ransomware":  false
-                  },
-                  {
-                      "id":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-08",
-                      "src":  "cisa-adv",
-                      "srcName":  "CISA 권고",
-                      "tag":  "산업제어시스템",
-                      "title":  "Siemens Polarion 다수 취약점, 업데이트 권고",
-                      "titleOrig":  "Siemens Polarion",
-                      "link":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-08",
-                      "date":  "2026-12-15",
-                      "points":  [
-                                     "V2512 이전 Polarion에 SSRF, 경로 탐색, 서비스 거부 등의 취약점이 있다.",
-                                     "데이터 추출이나 임의 코드 실행이 가능해 Siemens가 최신 버전 적용을 권고했다."
-                                 ],
-                      "implication":  "Polarion 버전을 확인하고 V2506.2610 등 최신 버전으로의 업데이트를 점검해야 한다.",
-                      "summary":  "V2512 이전 Polarion에 SSRF, 경로 탐색, 서비스 거부 등의 취약점이 있다. 데이터 추출이나 임의 코드 실행이 가능해 Siemens가 최신 버전 적용을 권고했다.",
-                      "status":  "ok",
-                      "due":  "",
-                      "ransomware":  false
-                  },
-                  {
-                      "id":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-10",
-                      "src":  "cisa-adv",
-                      "srcName":  "CISA 권고",
-                      "tag":  "산업제어시스템",
-                      "title":  "지멘스 SCALANCE LPE, 메모리 손상 취약점",
-                      "titleOrig":  "Siemens SCALANCE LPE9403 and LPE9423",
-                      "link":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-10",
-                      "date":  "2026-12-15",
-                      "points":  [
-                                     "CVE-2026-101197, 101198로 인접망의 비인증 공격자가 서비스 거부를 일으킬 수 있다.",
-                                     "LPE9403·LPE9423이 대상이며 DCP 읽기 전용 설정 등 완화책이 안내됐다."
-                                 ],
-                      "implication":  "SCALANCE LPE 장비의 DCP 읽기 전용 설정과 인접 네트워크 접근통제를 점검해야 한다.",
-                      "summary":  "CVE-2026-101197, 101198로 인접망의 비인증 공격자가 서비스 거부를 일으킬 수 있다. LPE9403·LPE9423이 대상이며 DCP 읽기 전용 설정 등 완화책이 안내됐다.",
-                      "status":  "ok",
-                      "due":  "",
-                      "ransomware":  false
-                  },
-                  {
-                      "id":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-03",
-                      "src":  "cisa-adv",
-                      "srcName":  "CISA 권고",
-                      "tag":  "취약점",
-                      "title":  "슈나이더 다수 제품, Brotli 라이브러리 취약점 영향",
-                      "titleOrig":  "Schneider Electric Google Brotli Decoder",
-                      "link":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-03",
-                      "date":  "2026-12-15",
-                      "points":  [
-                                     "CVE-2026-111497은 Node.js, .NET 등 Brotli를 쓰는 구성요소에 영향을 준다.",
-                                     "서비스 거부, 정보 노출, 임의 코드 실행으로 이어질 가능성이 있다."
-                                 ],
-                      "implication":  "영향받는 슈나이더 제품과 Brotli 포함 구성요소를 파악해 조치 적용을 점검해야 한다.",
-                      "summary":  "CVE-2026-111497은 Node.js, .NET 등 Brotli를 쓰는 구성요소에 영향을 준다. 서비스 거부, 정보 노출, 임의 코드 실행으로 이어질 가능성이 있다.",
-                      "status":  "ok",
-                      "due":  "",
-                      "ransomware":  false
-                  },
-                  {
-                      "id":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-04",
-                      "src":  "cisa-adv",
-                      "srcName":  "CISA 권고",
-                      "tag":  "산업제어시스템",
-                      "title":  "슈나이더 PLC 등에 원격 코드 실행 치명적 취약점",
-                      "titleOrig":  "Schneider Electric Modicon, PacDrive, EcoStruxure Microgrid, Battery Energy Storage System",
-                      "link":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-04",
-                      "date":  "2026-12-15",
-                      "points":  [
-                                     "CODESYS Control 런타임의 CVE-2026-127148로 인증 없는 코드 실행 위험이 있다.",
-                                     "Modicon, PacDrive, BESS 등이 영향 대상이며 CVSS 점수는 9.8이다."
-                                 ],
-                      "implication":  "영향 제품을 식별해 외부 노출을 차단하고 제조사의 완화 조치 적용을 점검해야 한다.",
-                      "summary":  "CODESYS Control 런타임의 CVE-2026-127148로 인증 없는 코드 실행 위험이 있다. Modicon, PacDrive, BESS 등이 영향 대상이며 CVSS 점수는 9.8이다.",
-                      "status":  "ok",
-                      "due":  "",
-                      "ransomware":  false
-                  },
-                  {
-                      "id":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-17",
-                      "src":  "cisa-adv",
-                      "srcName":  "CISA 권고",
-                      "tag":  "산업제어시스템",
-                      "title":  "지멘스 산업용 제품, CodeMeter Runtime 취약점 영향",
-                      "titleOrig":  "Siemens WIBU CodeMeter Runtime",
-                      "link":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-17",
-                      "date":  "2026-12-15",
-                      "points":  [
-                                     "CVE-2026-81572~81576이 PCS neo, WinCC OA, SIMIT 등에 영향을 준다.",
-                                     "지멘스는 일부 영향 제품의 새 버전을 내고 최신 버전 업데이트를 권고했다."
-                                 ],
-                      "implication":  "CodeMeter Runtime을 포함한 지멘스 제품을 식별하고 버전별 업데이트 적용 여부를 점검해야 한다.",
-                      "summary":  "CVE-2026-81572~81576이 PCS neo, WinCC OA, SIMIT 등에 영향을 준다. 지멘스는 일부 영향 제품의 새 버전을 내고 최신 버전 업데이트를 권고했다.",
-                      "status":  "ok",
-                      "due":  "",
-                      "ransomware":  false
-                  },
-                  {
-                      "id":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-13",
-                      "src":  "cisa-adv",
-                      "srcName":  "CISA 권고",
-                      "tag":  "산업제어시스템",
-                      "title":  "지멘스 S7 PLC 웹서버, 세션 유지·CSRF 취약점",
-                      "titleOrig":  "Siemens SIMATIC S7 PLCs Web Server",
-                      "link":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-13",
-                      "date":  "2026-12-15",
-                      "points":  [
-                                     "활성 세션을 통한 무단 접근 유지나 CSRF를 통한 PLC 변수 쓰기가 가능하다.",
-                                     "CVE-2026-133110, 135681, 136204이며 일부 제품은 새 버전이 나왔다."
-                                 ],
-                      "implication":  "PLC 웹서버의 사용 필요성과 접근 범위를 확인하고 업데이트 및 완화 조치를 점검해야 한다.",
-                      "summary":  "활성 세션을 통한 무단 접근 유지나 CSRF를 통한 PLC 변수 쓰기가 가능하다. CVE-2026-133110, 135681, 136204이며 일부 제품은 새 버전이 나왔다.",
-                      "status":  "ok",
-                      "due":  "",
                       "ransomware":  false
                   },
                   {
@@ -1537,6 +1482,25 @@ window.NEWS = {
                       "ransomware":  false
                   },
                   {
+                      "id":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-03",
+                      "src":  "cisa-adv",
+                      "srcName":  "CISA 권고",
+                      "tag":  "취약점",
+                      "title":  "슈나이더 다수 제품, Brotli 라이브러리 취약점 영향",
+                      "titleOrig":  "Schneider Electric Google Brotli Decoder",
+                      "link":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-03",
+                      "date":  "2026-12-15",
+                      "points":  [
+                                     "CVE-2026-111497은 Node.js, .NET 등 Brotli를 쓰는 구성요소에 영향을 준다.",
+                                     "서비스 거부, 정보 노출, 임의 코드 실행으로 이어질 가능성이 있다."
+                                 ],
+                      "implication":  "영향받는 슈나이더 제품과 Brotli 포함 구성요소를 파악해 조치 적용을 점검해야 한다.",
+                      "summary":  "CVE-2026-111497은 Node.js, .NET 등 Brotli를 쓰는 구성요소에 영향을 준다. 서비스 거부, 정보 노출, 임의 코드 실행으로 이어질 가능성이 있다.",
+                      "status":  "ok",
+                      "due":  "",
+                      "ransomware":  false
+                  },
+                  {
                       "id":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-06",
                       "src":  "cisa-adv",
                       "srcName":  "CISA 권고",
@@ -1556,22 +1520,193 @@ window.NEWS = {
                       "ransomware":  false
                   },
                   {
-                      "id":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-142119",
-                      "src":  "cisa-kev",
-                      "srcName":  "CISA KEV",
-                      "tag":  "취약점",
-                      "title":  "ONLYOFFICE Workspace 원격 명령 실행 취약점",
-                      "titleOrig":  "CVE-2026-142119: ONLYOFFICE Workspace Insufficient Verification of Data Authenticity Vulnerability",
-                      "link":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-142119",
+                      "id":  "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-349-01",
+                      "src":  "cisa-adv",
+                      "srcName":  "CISA 권고",
+                      "tag":  "접근통제",
+                      "title":  "IP 간호사 호출 시스템, 인증 없이 설정 변경 가능",
+                      "titleOrig":  "Advance Care IP Nurse Call System",
+                      "link":  "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-349-01",
                       "date":  "2026-12-15",
                       "points":  [
-                                     "CVE-2026-142119는 Mono 기반 Linux 배포에서 ViewState 무결성 검증이 없는 결함이다.",
-                                     "인증 없이 ONLYOFFICE 서비스 계정 권한으로 임의 명령을 실행할 수 있다."
+                                     "CVE-2026-146700은 웹 관리화면의 일부 설정 기능에 인증이 없는 취약점이다.",
+                                     "현재 제공되는 패치가 없으며, 제조사는 CISA의 협력 요청에 응답하지 않았다."
                                  ],
-                      "implication":  "Linux에 배포한 ONLYOFFICE Workspace의 패치 여부와 외부 노출을 점검해야 한다.",
-                      "summary":  "CVE-2026-142119는 Mono 기반 Linux 배포에서 ViewState 무결성 검증이 없는 결함이다. 인증 없이 ONLYOFFICE 서비스 계정 권한으로 임의 명령을 실행할 수 있다.",
+                      "implication":  "해당 호출 시스템의 관리화면 접근을 제한하고 제조사 고객지원을 통해 대응책을 점검해야 한다.",
+                      "summary":  "CVE-2026-146700은 웹 관리화면의 일부 설정 기능에 인증이 없는 취약점이다. 현재 제공되는 패치가 없으며, 제조사는 CISA의 협력 요청에 응답하지 않았다.",
                       "status":  "ok",
-                      "due":  "2026-12-18",
+                      "due":  "",
+                      "ransomware":  false
+                  },
+                  {
+                      "id":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-08",
+                      "src":  "cisa-adv",
+                      "srcName":  "CISA 권고",
+                      "tag":  "산업제어시스템",
+                      "title":  "Siemens Polarion 다수 취약점, 업데이트 권고",
+                      "titleOrig":  "Siemens Polarion",
+                      "link":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-08",
+                      "date":  "2026-12-15",
+                      "points":  [
+                                     "V2512 이전 Polarion에 SSRF, 경로 탐색, 서비스 거부 등의 취약점이 있다.",
+                                     "데이터 추출이나 임의 코드 실행이 가능해 Siemens가 최신 버전 적용을 권고했다."
+                                 ],
+                      "implication":  "Polarion 버전을 확인하고 V2506.2610 등 최신 버전으로의 업데이트를 점검해야 한다.",
+                      "summary":  "V2512 이전 Polarion에 SSRF, 경로 탐색, 서비스 거부 등의 취약점이 있다. 데이터 추출이나 임의 코드 실행이 가능해 Siemens가 최신 버전 적용을 권고했다.",
+                      "status":  "ok",
+                      "due":  "",
+                      "ransomware":  false
+                  },
+                  {
+                      "id":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-05",
+                      "src":  "cisa-adv",
+                      "srcName":  "CISA 권고",
+                      "tag":  "인증",
+                      "title":  "슈나이더 PLES, DB 자격증명 탈취 취약점",
+                      "titleOrig":  "Schneider Electric PowerLogic Engineering Suite",
+                      "link":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-05",
+                      "date":  "2026-12-15",
+                      "points":  [
+                                     "CVE-2026-132613으로 낮은 권한의 로컬 사용자가 DB 자격증명을 복구할 수 있다.",
+                                     "PowerLogic Engineering Suite 2.36.3 버전에서 수정됐다."
+                                 ],
+                      "implication":  "PLES를 2.36.3으로 업데이트하고 설치 PC의 로컬 계정 접근 권한을 점검해야 한다.",
+                      "summary":  "CVE-2026-132613으로 낮은 권한의 로컬 사용자가 DB 자격증명을 복구할 수 있다. PowerLogic Engineering Suite 2.36.3 버전에서 수정됐다.",
+                      "status":  "ok",
+                      "due":  "",
+                      "ransomware":  false
+                  },
+                  {
+                      "id":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-12",
+                      "src":  "cisa-adv",
+                      "srcName":  "CISA 권고",
+                      "tag":  "산업제어시스템",
+                      "title":  "Siemens SICAM FCM Configurator 경로 탐색 결함",
+                      "titleOrig":  "Siemens SICAM FCM Configurator",
+                      "link":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-12",
+                      "date":  "2026-12-15",
+                      "points":  [
+                                     "CVE-2026-121879로 로컬 파일을 덮어써 임의 코드 실행까지 이어질 수 있다.",
+                                     "전 버전이 영향을 받으며 현재 수정본이 없어 완화 조치가 권고됐다."
+                                 ],
+                      "implication":  "해당 도구를 쓰는 PC의 네트워크 접근 제한과 Siemens 완화 조치 적용을 점검해야 한다.",
+                      "summary":  "CVE-2026-121879로 로컬 파일을 덮어써 임의 코드 실행까지 이어질 수 있다. 전 버전이 영향을 받으며 현재 수정본이 없어 완화 조치가 권고됐다.",
+                      "status":  "ok",
+                      "due":  "",
+                      "ransomware":  false
+                  },
+                  {
+                      "id":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-14",
+                      "src":  "cisa-adv",
+                      "srcName":  "CISA 권고",
+                      "tag":  "산업제어시스템",
+                      "title":  "지멘스 S7 PLC 웹서버에 HTTP 요청 스머글링 취약점",
+                      "titleOrig":  "Siemens SIMATIC S7 PLCs Web Server",
+                      "link":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-14",
+                      "date":  "2026-12-15",
+                      "points":  [
+                                     "CVE-2026-64978, 64979로 기밀성과 무결성이 침해될 수 있다.",
+                                     "중간 HTTP 프록시 뒤에 배치한 경우에만 영향이 있으며 직접 접속 환경은 해당 없다."
+                                 ],
+                      "implication":  "PLC 웹서버 앞단의 프록시 사용 여부를 확인하고 최신 버전 적용과 완화 조치를 점검해야 한다.",
+                      "summary":  "CVE-2026-64978, 64979로 기밀성과 무결성이 침해될 수 있다. 중간 HTTP 프록시 뒤에 배치한 경우에만 영향이 있으며 직접 접속 환경은 해당 없다.",
+                      "status":  "ok",
+                      "due":  "",
+                      "ransomware":  false
+                  },
+                  {
+                      "id":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-16",
+                      "src":  "cisa-adv",
+                      "srcName":  "CISA 권고",
+                      "tag":  "취약점",
+                      "title":  "지멘스 Plant Simulation, 악성 파일 코드 실행 위험",
+                      "titleOrig":  "Siemens Tecnomatix Plant Simulation",
+                      "link":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-16",
+                      "date":  "2026-12-15",
+                      "points":  [
+                                     "조작된 SPP 파일을 열면 프로그램 중단이나 임의 코드 실행이 발생할 수 있다.",
+                                     "CVE-2026-121004, 121005이며 2504.0021, 2606.0008에서 해결됐다."
+                                 ],
+                      "implication":  "Plant Simulation 버전을 업데이트하고 출처가 불분명한 SPP 파일의 반입·실행을 점검해야 한다.",
+                      "summary":  "조작된 SPP 파일을 열면 프로그램 중단이나 임의 코드 실행이 발생할 수 있다. CVE-2026-121004, 121005이며 2504.0021, 2606.0008에서 해결됐다.",
+                      "status":  "ok",
+                      "due":  "",
+                      "ransomware":  false
+                  },
+                  {
+                      "id":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-13",
+                      "src":  "cisa-adv",
+                      "srcName":  "CISA 권고",
+                      "tag":  "산업제어시스템",
+                      "title":  "지멘스 S7 PLC 웹서버, 세션 유지·CSRF 취약점",
+                      "titleOrig":  "Siemens SIMATIC S7 PLCs Web Server",
+                      "link":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-13",
+                      "date":  "2026-12-15",
+                      "points":  [
+                                     "활성 세션을 통한 무단 접근 유지나 CSRF를 통한 PLC 변수 쓰기가 가능하다.",
+                                     "CVE-2026-133110, 135681, 136204이며 일부 제품은 새 버전이 나왔다."
+                                 ],
+                      "implication":  "PLC 웹서버의 사용 필요성과 접근 범위를 확인하고 업데이트 및 완화 조치를 점검해야 한다.",
+                      "summary":  "활성 세션을 통한 무단 접근 유지나 CSRF를 통한 PLC 변수 쓰기가 가능하다. CVE-2026-133110, 135681, 136204이며 일부 제품은 새 버전이 나왔다.",
+                      "status":  "ok",
+                      "due":  "",
+                      "ransomware":  false
+                  },
+                  {
+                      "id":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-17",
+                      "src":  "cisa-adv",
+                      "srcName":  "CISA 권고",
+                      "tag":  "산업제어시스템",
+                      "title":  "지멘스 산업용 제품, CodeMeter Runtime 취약점 영향",
+                      "titleOrig":  "Siemens WIBU CodeMeter Runtime",
+                      "link":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-17",
+                      "date":  "2026-12-15",
+                      "points":  [
+                                     "CVE-2026-81572~81576이 PCS neo, WinCC OA, SIMIT 등에 영향을 준다.",
+                                     "지멘스는 일부 영향 제품의 새 버전을 내고 최신 버전 업데이트를 권고했다."
+                                 ],
+                      "implication":  "CodeMeter Runtime을 포함한 지멘스 제품을 식별하고 버전별 업데이트 적용 여부를 점검해야 한다.",
+                      "summary":  "CVE-2026-81572~81576이 PCS neo, WinCC OA, SIMIT 등에 영향을 준다. 지멘스는 일부 영향 제품의 새 버전을 내고 최신 버전 업데이트를 권고했다.",
+                      "status":  "ok",
+                      "due":  "",
+                      "ransomware":  false
+                  },
+                  {
+                      "id":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-04",
+                      "src":  "cisa-adv",
+                      "srcName":  "CISA 권고",
+                      "tag":  "산업제어시스템",
+                      "title":  "슈나이더 PLC 등에 원격 코드 실행 치명적 취약점",
+                      "titleOrig":  "Schneider Electric Modicon, PacDrive, EcoStruxure Microgrid, Battery Energy Storage System",
+                      "link":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-04",
+                      "date":  "2026-12-15",
+                      "points":  [
+                                     "CODESYS Control 런타임의 CVE-2026-127148로 인증 없는 코드 실행 위험이 있다.",
+                                     "Modicon, PacDrive, BESS 등이 영향 대상이며 CVSS 점수는 9.8이다."
+                                 ],
+                      "implication":  "영향 제품을 식별해 외부 노출을 차단하고 제조사의 완화 조치 적용을 점검해야 한다.",
+                      "summary":  "CODESYS Control 런타임의 CVE-2026-127148로 인증 없는 코드 실행 위험이 있다. Modicon, PacDrive, BESS 등이 영향 대상이며 CVSS 점수는 9.8이다.",
+                      "status":  "ok",
+                      "due":  "",
+                      "ransomware":  false
+                  },
+                  {
+                      "id":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-10",
+                      "src":  "cisa-adv",
+                      "srcName":  "CISA 권고",
+                      "tag":  "산업제어시스템",
+                      "title":  "지멘스 SCALANCE LPE, 메모리 손상 취약점",
+                      "titleOrig":  "Siemens SCALANCE LPE9403 and LPE9423",
+                      "link":  "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-10",
+                      "date":  "2026-12-15",
+                      "points":  [
+                                     "CVE-2026-101197, 101198로 인접망의 비인증 공격자가 서비스 거부를 일으킬 수 있다.",
+                                     "LPE9403·LPE9423이 대상이며 DCP 읽기 전용 설정 등 완화책이 안내됐다."
+                                 ],
+                      "implication":  "SCALANCE LPE 장비의 DCP 읽기 전용 설정과 인접 네트워크 접근통제를 점검해야 한다.",
+                      "summary":  "CVE-2026-101197, 101198로 인접망의 비인증 공격자가 서비스 거부를 일으킬 수 있다. LPE9403·LPE9423이 대상이며 DCP 읽기 전용 설정 등 완화책이 안내됐다.",
+                      "status":  "ok",
+                      "due":  "",
                       "ransomware":  false
                   },
                   {
@@ -1589,6 +1724,25 @@ window.NEWS = {
                                  ],
                       "implication":  "vCenter 패치와 관리망 접근 제한, 승인되지 않은 관리자 계정 생성 여부를 점검해야 한다.",
                       "summary":  "CVE-2026-123903은 vCenter의 디렉터리 서비스 vmdir의 부적절한 인증 취약점이다. 관리자 계정 생성과 vCenter SSO 민감 정보 접근이 가능할 수 있다.",
+                      "status":  "ok",
+                      "due":  "2026-12-18",
+                      "ransomware":  false
+                  },
+                  {
+                      "id":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-142119",
+                      "src":  "cisa-kev",
+                      "srcName":  "CISA KEV",
+                      "tag":  "취약점",
+                      "title":  "ONLYOFFICE Workspace 원격 명령 실행 취약점",
+                      "titleOrig":  "CVE-2026-142119: ONLYOFFICE Workspace Insufficient Verification of Data Authenticity Vulnerability",
+                      "link":  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-142119",
+                      "date":  "2026-12-15",
+                      "points":  [
+                                     "CVE-2026-142119는 Mono 기반 Linux 배포에서 ViewState 무결성 검증이 없는 결함이다.",
+                                     "인증 없이 ONLYOFFICE 서비스 계정 권한으로 임의 명령을 실행할 수 있다."
+                                 ],
+                      "implication":  "Linux에 배포한 ONLYOFFICE Workspace의 패치 여부와 외부 노출을 점검해야 한다.",
+                      "summary":  "CVE-2026-142119는 Mono 기반 Linux 배포에서 ViewState 무결성 검증이 없는 결함이다. 인증 없이 ONLYOFFICE 서비스 계정 권한으로 임의 명령을 실행할 수 있다.",
                       "status":  "ok",
                       "due":  "2026-12-18",
                       "ransomware":  false
